@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Factor analysis · Prism</title>
+<meta name="description" content="Split any Indian mutual fund into the factors behind its returns, and see the manager's alpha.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=IBM+Plex+Sans+Condensed:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/prism.css">
+<link rel="stylesheet" href="/compare/compare.css">
+<link rel="stylesheet" href="/factor/factor.css">
+</head>
+<body>
+<header class="mast wrap">
+  <a class="mark" href="/" aria-label="Prism home">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 21 20H3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M1 13.5 9.4 12M14.8 11.2l8.2-3M14.8 12.2l8.2-.6M14.8 13.2l8.2 2.4" stroke="url(#sp)" stroke-width="1.4" stroke-linecap="round"/><defs><linearGradient id="sp" x1="14" x2="23" y1="8" y2="16" gradientUnits="userSpaceOnUse"><stop stop-color="#8F7BFF"/><stop offset=".5" stop-color="#5FE0B0"/><stop offset="1" stop-color="#FF7A5C"/></linearGradient></defs></svg>
+    Prism
+  </a>
+  <nav aria-label="Main">
+    <a href="/#tools">Tools</a>
+    <a class="wide" href="/factor/" aria-current="page">Factor analysis</a>
+    <a href="https://avinb.substack.com" rel="noopener">Writing</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <h1 class="question page-q">What really drives a fund's returns?</h1>
+
+  <form class="ask-line" id="ask" aria-label="What to analyse" autocomplete="off">
+    <span>Split</span>
+    <span class="fund-pick">
+      <label for="fund" class="sr">Fund (type at least 3 letters)</label>
+      <input id="fund" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false"
+             aria-controls="fund-list" spellcheck="false" placeholder="any mutual fund">
+      <ul id="fund-list" role="listbox" aria-label="Matching funds" hidden></ul>
+    </span>
+    <span>over</span>
+    <label class="pick period"><span class="sr">Period</span><select id="years">
+      <option value="all" selected>its whole history</option>
+      <option value="10">the last 10 years</option>
+      <option value="5">the last 5 years</option>
+      <option value="3">the last 3 years</option>
+    </select></label>
+  </form>
+  <p class="note" id="search-note"></p>
+
+  <section class="result" id="result" aria-live="polite" aria-busy="true">
+    <p class="finding" id="finding">Working it out…</p>
+    <p class="note" id="period-note"></p>
+    <p class="next-links" id="next-links"></p>
+
+    <figure class="fig">
+      <figcaption><span class="cap">Its spectrum</span>
+        <span class="hover-read">Bright lines are factors the fund carries, dark lines are ones it leans
+          against, faint lines could be noise.</span></figcaption>
+      <div class="band" id="band" role="img"></div>
+    </figure>
+
+    <figure class="fig">
+      <figcaption><span class="cap">How strong each pull is</span>
+        <span class="hover-read">The dot is the best estimate; the bar is the range it's 95% likely to sit in.</span></figcaption>
+      <div class="pulls" id="pulls"></div>
+    </figure>
+
+    <figure class="fig" id="time-fig">
+      <figcaption><span class="cap" id="time-cap">Over time</span>
+        <span class="hover-read" id="time-read"></span></figcaption>
+      <div class="time" id="time" tabindex="0"></div>
+    </figure>
+
+    <p class="note src">Equity factors from the IndiaFactorLibrary, built as in Raju (2022),
+      <a href="https://ssrn.com/abstract=4054146" rel="noopener">Four and Five-Factor Models in the Indian Equities Market</a>.
+      Fund NAVs from mfapi.in. Monthly returns over the risk-free rate, with Newey-West standard errors.
+      Alpha is the return a year the six factors don't explain.</p>
+  </section>
+</main>
+
+<footer class="foot wrap">
+  <p>Prism is made by Avin Bhagwani. Free to use, no sign-up.</p>
+  <p><a href="https://avinb.substack.com" rel="noopener">Substack</a>
+    &nbsp; <a href="https://www.linkedin.com/in/avinbhagwani69/" rel="noopener">LinkedIn</a>
+    &nbsp; <a href="mailto:avinbhagwani69@gmail.com">Email</a></p>
+  <p id="asof"></p>
+</footer>
+
+<script type="module" src="/factor/factor.js"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can you handle it? · Prism</title>
+<meta name="description" content="A game: invest at the worst possible moment and live through what came next, month by month.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=IBM+Plex+Sans+Condensed:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/prism.css">
+<link rel="stylesheet" href="/compare/compare.css">
+<link rel="stylesheet" href="/tools.css">
+<link rel="stylesheet" href="/games.css">
+</head>
+<body>
+<header class="mast wrap">
+  <a class="mark" href="/" aria-label="Prism home">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 21 20H3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M1 13.5 9.4 12M14.8 11.2l8.2-3M14.8 12.2l8.2-.6M14.8 13.2l8.2 2.4" stroke="url(#sp)" stroke-width="1.4" stroke-linecap="round"/><defs><linearGradient id="sp" x1="14" x2="23" y1="8" y2="16" gradientUnits="userSpaceOnUse"><stop stop-color="#8F7BFF"/><stop offset=".5" stop-color="#5FE0B0"/><stop offset="1" stop-color="#FF7A5C"/></linearGradient></defs></svg>
+    Prism
+  </a>
+  <nav aria-label="Main">
+    <a href="/#tools">Tools</a>
+    <a class="wide" href="/handle-it/" aria-current="page">Can you handle it?</a>
+    <a href="https://avinb.substack.com" rel="noopener">Writing</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <h1 class="question page-q">Could you sit through a real crash?</h1>
+
+  <form class="ask-line" id="ask" aria-label="What to invest in" autocomplete="off">
+    <span>Invest in</span>
+    <label class="pick a"><span class="sr">Index</span><select id="preset"></select></label>
+    <span>or</span>
+    <span class="search">
+      <label for="find" class="sr">Search for any index or fund</label>
+      <input id="find" type="text" placeholder="any other" spellcheck="false">
+      <ul id="find-list" hidden></ul>
+    </span>
+    <span>at the worst possible moment.</span>
+  </form>
+
+  <div class="game loading" id="game">
+    <iframe id="frame" title="Can you handle it? The game"></iframe>
+    <p class="game-msg" id="msg" role="status"></p>
+  </div>
+</main>
+
+<footer class="foot wrap">
+  <p>Prism is made by Avin Bhagwani. Free to use, no sign-up.</p>
+  <p><a href="https://avinb.substack.com" rel="noopener">Substack</a>
+    &nbsp; <a href="https://www.linkedin.com/in/avinbhagwani69/" rel="noopener">LinkedIn</a>
+    &nbsp; <a href="mailto:avinbhagwani69@gmail.com">Email</a></p>
+</footer>
+
+<script type="module">
+  import { api, el } from "/prism.js";
+  import { picker } from "/picker.js";
+  import { gameFrame } from "/game-frame.js";
+  const $ = id => document.getElementById(id);
+  const load = gameFrame($("frame"), $("game"), $("msg"));
+  const sel = $("preset");
+  const play = (kind, key) => {
+    history.replaceState(null, "", `?${new URLSearchParams({ kind, key })}`);
+    load(`/play/handle-it?${new URLSearchParams({ kind, key })}`);
+  };
+  const [{ presets }, { indices }] = await Promise.all([api("/api/handle-presets"), api("/api/indices")]);
+  const disp = Object.fromEntries(indices.map(i => [i.name, i.display]));
+  const fill = (extra) => sel.replaceChildren(...[...presets, ...(extra && !presets.includes(extra.key) ? [extra] : [])].map(p =>
+    typeof p === "string" ? el("option", { value: `index:${p}`, text: disp[p] || p }) : el("option", { value: `${p.kind}:${p.key}`, text: p.label })));
+  const q = new URLSearchParams(location.search);
+  const start = q.get("kind") && q.get("key") ? { kind: q.get("kind"), key: q.get("key"), label: disp[q.get("key")] || "Your pick" } : null;
+  fill(start);
+  sel.value = start ? `${start.kind}:${start.key}` : "index:NIFTY SMALLCAP 250";
+  sel.addEventListener("change", () => { const [kind, ...k] = sel.value.split(":"); play(kind, k.join(":")); });
+  picker({ input: $("find"), list: $("find-list"),
+    onPick: it => { fill(it); sel.value = `${it.kind}:${it.key}`; play(it.kind, it.key); } });
+  $("ask").addEventListener("submit", e => e.preventDefault());
+  const [kind, ...k] = sel.value.split(":"); play(kind, k.join(":"));
+</script>
+</body>
+</html>

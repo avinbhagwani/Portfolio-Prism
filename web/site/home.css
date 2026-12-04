@@ -1,0 +1,88 @@
+/* Home: headline, the spectrum, and the questions Prism answers. */
+
+.hero { padding-top: clamp(28px, 6vh, 84px); padding-bottom: clamp(24px, 4vh, 48px); }
+
+/* ---------- the spectrum ---------- */
+.spec { margin: 0; }
+.spec-head {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 0.8rem 1.5rem; padding-bottom: 16px;
+}
+.spec-head figcaption { color: var(--dim); font-size: 1rem; }
+
+.band {
+  position: relative; height: clamp(150px, 23vh, 250px);
+  background: var(--night-deep);
+  border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+  overflow: hidden; cursor: pointer; touch-action: pan-y;
+}
+.readout .go { color: var(--star); text-decoration-color: var(--dim); text-underline-offset: 4px; white-space: nowrap; }
+.readout .go:hover { text-decoration-color: var(--star); }
+/* the slit's faint continuum, so the lines read as light on a plate */
+.band::before {
+  content: ""; position: absolute; inset: 0; opacity: .07; pointer-events: none;
+  background: linear-gradient(90deg, hsl(272 92% 60%), hsl(220 92% 60%), hsl(170 92% 55%),
+    hsl(90 92% 55%), hsl(45 92% 58%), hsl(0 92% 60%));
+}
+.band:focus-visible { outline-offset: -3px; }
+.lines { position: absolute; inset: 0 var(--gutter); }
+
+.line {
+  position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px;
+  background: var(--c); box-shadow: 0 0 10px 1px color-mix(in srgb, var(--c) 70%, transparent);
+  opacity: .78; transform-origin: 50% 50%;
+  transition: left 1.15s cubic-bezier(.2,.75,.15,1), opacity .25s ease, width .2s ease;
+}
+.line.on { width: 4px; margin-left: -2px; opacity: 1; }
+.lines.picking .line:not(.on):not(.ref) { opacity: .42; }
+
+/* the reference: the Nifty 500, brighter, taller label */
+.line.ref { --c: var(--bench); width: 2px; opacity: 1; z-index: 2;
+  box-shadow: 0 0 14px 2px rgba(201,205,242,.45); }
+.line.ref::after {
+  content: attr(data-label); position: absolute; top: 12px; left: 9px; white-space: nowrap;
+  font-size: 0.95rem; color: var(--star); font-weight: 500;
+  text-shadow: 0 0 4px var(--night-deep), 0 0 10px var(--night-deep);
+}
+.line.ref.flip::after { left: auto; right: 9px; }
+
+/* the one load moment: light leaves the reference and disperses */
+.lines.gather .line:not(.ref) { opacity: 0; }
+
+/* ---------- wavelength scale ---------- */
+.scale { position: relative; height: 34px; }
+.scale .ticks { position: absolute; inset: 0 var(--gutter); }
+.tick, .line { font-style: normal; }
+.tick, .line { font-style: normal; }
+.tick { position: absolute; top: 0; height: 8px; width: 1px; background: var(--rule); }
+.tick.major { height: 12px; background: var(--dim); }
+.tick span { position: absolute; top: 14px; left: 50%; translate: -50% 0; color: var(--dim);
+  font-size: 0.9rem; white-space: nowrap; }
+
+.readout { min-height: 3.2em; margin: 14px auto 0; color: var(--dim); font-size: 1.05rem; }
+.readout strong { color: var(--star); font-weight: 600; }
+.readout .sw { display: inline-block; width: 10px; height: 10px; border-radius: 50%;
+  background: var(--c); margin-right: 8px; translate: 0 -1px; box-shadow: 0 0 8px var(--c); }
+
+/* ---------- questions ---------- */
+.asks { padding-top: clamp(70px, 12vh, 140px); }
+.asks-h { font-family: var(--serif); font-weight: 500; font-size: 1.6rem; margin: 0 0 18px; color: var(--dim); }
+.asks-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.asks-list li { border-bottom: 1px solid var(--rule); }
+.ask {
+  display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 0.4rem 3rem;
+  align-items: baseline; padding: 26px 0 24px; text-decoration: none;
+}
+.ask-q { font-family: var(--serif); font-weight: 500; font-size: clamp(1.6rem, 3vw, 2.4rem);
+  line-height: 1.08; letter-spacing: -0.01em; }
+.ask-what { color: var(--dim); font-size: 1rem; max-width: 42ch; }
+.ask-what b { display: block; color: var(--star); font-weight: 600; margin-bottom: 2px; }
+.ask:hover .ask-q, .ask:focus-visible .ask-q { text-decoration: underline; text-decoration-thickness: 1px;
+  text-underline-offset: 6px; text-decoration-color: var(--c, var(--dim)); }
+.ask .where { display: block; margin-top: 6px; font-size: 0.9rem; color: var(--dim); }
+
+@media (max-width: 720px) {
+  .ask { grid-template-columns: 1fr; padding: 22px 0 20px; }
+  .spec-head { align-items: flex-start; }
+  .line.ref::after { font-size: 0.85rem; }
+}

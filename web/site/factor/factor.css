@@ -1,0 +1,87 @@
+/* Factor analysis: a fund's light through the prism. Builds on compare.css
+   (question, sentence of controls, result, figure captions). */
+
+/* ---------- the fund search, set in the sentence ---------- */
+.fund-pick { position: relative; display: inline-flex; flex: 0 1 auto; min-width: 12ch; max-width: 100%; }
+.fund-pick input {
+  font: inherit; font-weight: 600; color: var(--star); background: transparent; border: 0;
+  border-bottom: 2px solid var(--a); padding: 0 0 2px; width: min(30ch, 78vw);
+}
+.fund-pick input::placeholder { color: var(--dim); font-weight: 400; }
+.fund-pick input:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+#fund-list {
+  position: absolute; z-index: 5; top: calc(100% + 8px); left: 0; width: min(36rem, 88vw);
+  max-height: 22rem; overflow-y: auto; margin: 0; padding: 6px 0; list-style: none;
+  background: var(--night-deep); border: 1px solid var(--rule); border-radius: 6px;
+  font-size: 1rem; line-height: 1.35; box-shadow: 0 18px 40px #02041a;
+}
+#fund-list li { padding: 9px 16px; cursor: pointer; color: var(--star); }
+#fund-list li small { display: block; color: var(--dim); font-size: 0.88rem; }
+#fund-list li[aria-selected="true"], #fund-list li:hover { background: #18206A; }
+#fund-list li.empty { color: var(--dim); cursor: default; background: none; }
+#search-note { min-height: 1.5em; margin: 10px 0 0; }
+
+/* ---------- figures ---------- */
+.fig { margin: 56px 0 0; }
+.fig figcaption {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.4rem 2rem;
+  align-items: baseline; padding-bottom: 10px; border-bottom: 1px solid var(--rule);
+}
+.fig .hover-read { max-width: 52ch; }
+
+/* the spectrum: six fixed lines, one per factor, in its own colour */
+.band { position: relative; height: clamp(120px, 18vh, 170px); margin-top: 18px;
+  background: var(--night-deep); border-radius: 3px; overflow: hidden; }
+.band::before { content: ""; position: absolute; inset: 0; opacity: .16;
+  background: linear-gradient(90deg, hsl(272 90% 72%), hsl(222 92% 70%), hsl(165 75% 56%),
+    hsl(50 95% 68%), hsl(28 95% 64%), hsl(355 90% 67%)); }
+.band .ln { position: absolute; top: 0; bottom: 0; translate: -50% 0; width: var(--w);
+  background: var(--c); opacity: var(--o); box-shadow: 0 0 calc(var(--w) * 1.6) var(--c);
+  transition: width .5s ease, opacity .5s ease; }
+.band .ln.dark { background: #03051F; box-shadow: none; }
+.band-names { position: relative; height: 3.2em; margin-top: 8px; }
+.band-names span { position: absolute; translate: -50% 0; text-align: center; white-space: nowrap;
+  font-size: 0.98rem; font-weight: 500; }
+.band-names small { display: block; color: var(--dim); font-size: 0.9rem; font-weight: 400; }
+
+/* the pulls: one row per factor, dot and 95% range on a shared scale */
+.pulls { margin-top: 6px; }
+.pull { display: grid; grid-template-columns: minmax(9rem, 15rem) minmax(0, 1fr) 7.5rem; gap: 0 1.6rem;
+  align-items: center; padding: 14px 0 13px; border-bottom: 1px solid var(--rule); }
+.pull-name { font-weight: 600; }
+.pull-name small { display: block; color: var(--dim); font-weight: 400; font-size: 0.93rem; line-height: 1.35; }
+.pull svg { display: block; width: 100%; height: 26px; overflow: visible; }
+.pull .zero { stroke: var(--dim); stroke-width: 1; }
+.pull .track { stroke: var(--rule); stroke-width: 1; }
+.pull .range { stroke-width: 6; stroke-linecap: round; }
+.pull-val { text-align: right; font-size: 1.2rem; font-weight: 500; }
+.pull-val small { display: block; color: var(--dim); font-size: 0.85rem; font-weight: 400; }
+.pull.weak .pull-val { color: var(--dim); }
+.pull.alpha { margin-top: 18px; border-top: 1px solid var(--rule); }
+.scale-row { display: grid; grid-template-columns: minmax(9rem, 15rem) minmax(0, 1fr) 7.5rem; gap: 0 1.6rem; }
+.scale-row svg { width: 100%; height: 22px; overflow: visible; }
+.scale-row text, .pull text { fill: var(--dim); font-family: var(--sans); font-size: 12.5px; }
+
+/* over time: small multiples of rolling exposures */
+.time { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 26px 36px; margin-top: 20px; touch-action: pan-y; }
+.time:focus-visible { outline-offset: 8px; }
+.panel h3 { font-family: var(--sans); font-size: 1rem; font-weight: 600; margin: 0 0 2px; }
+.panel h3 small { color: var(--dim); font-weight: 400; margin-left: 6px; }
+.panel svg { display: block; width: 100%; height: 120px; overflow: visible; }
+.panel text { fill: var(--dim); font-family: var(--sans); font-size: 11.5px; }
+.panel .grid { stroke: var(--rule); }
+.panel .zero { stroke: var(--dim); stroke-opacity: .6; stroke-dasharray: 3 4; }
+.panel .cursor { stroke: var(--star); stroke-opacity: .5; }
+#time-read b { color: var(--star); }
+
+@media (max-width: 720px) {
+  .pull, .scale-row { grid-template-columns: minmax(0, 1fr) 6.5rem; }
+  .pull-name { grid-column: 1 / -1; margin-bottom: 6px; }
+  .scale-row > :first-child { display: none; }
+  /* six names don't fit in one row on a phone: stagger them */
+  .band-names { height: 5.8em; }
+  .band-names span { font-size: 0.88rem; }
+  .band-names span:nth-child(even) { top: 2.9em; }
+  .band-names small { font-size: 0.82rem; }
+}

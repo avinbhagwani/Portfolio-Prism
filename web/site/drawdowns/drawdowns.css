@@ -1,0 +1,29 @@
+.chips { display: contents; }
+.ask-line .chip { margin-right: 0.2rem; }
+
+.plot#chart { height: clamp(280px, 46vh, 460px); }
+.plot .area { stroke: none; }
+.plot .dd { fill: none; stroke-width: 1.8; stroke-linejoin: round; }
+.plot .dd.dim { stroke-opacity: .22; }
+.plot .span { fill: var(--star); fill-opacity: .06; }
+.plot .span-edge { stroke: var(--star); stroke-opacity: .35; stroke-dasharray: 2 4; }
+.plot .span-label { fill: var(--star); font-weight: 600; }
+
+/* the worst falls, as a ranked list */
+.episodes { list-style: none; margin: 6px 0 0; padding: 0; }
+.ep { display: grid; grid-template-columns: 5.2rem minmax(0, 1fr) minmax(0, 1.4fr); gap: 0.3rem 1.6rem;
+  align-items: center; padding: 14px 6px 13px; border-bottom: 1px solid var(--rule); border-radius: 3px; cursor: default; }
+.ep:hover, .ep:focus-visible, .ep.on { background: #121A5C; }
+.ep-depth { font-size: 1.35rem; font-weight: 600; color: var(--c); }
+.ep-bar { height: 8px; border-radius: 4px; background: var(--night-deep); overflow: hidden; }
+.ep-bar i { display: block; height: 100%; width: var(--w); margin-left: auto; background: var(--c); border-radius: 4px; opacity: .8; }
+.ep-when { color: var(--dim); font-size: 0.98rem; }
+.ep-when b { color: var(--star); font-weight: 500; }
+.ep-when .open { color: var(--focus); }
+#ep-pick button { border-bottom: 2px solid transparent; border-radius: 999px; }
+#ep-pick button[aria-pressed="true"] { background: var(--c); color: var(--night); }
+
+@media (max-width: 720px) {
+  .ep { grid-template-columns: 4.4rem minmax(0, 1fr); }
+  .ep-when { grid-column: 1 / -1; }
+}

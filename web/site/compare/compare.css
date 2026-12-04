@@ -1,0 +1,79 @@
+/* Compare indices: the question, a sentence you edit, the answer. */
+
+.page-q { padding-top: clamp(28px, 6vh, 72px); max-width: 21ch; text-wrap: balance; }
+
+/* ---------- the sentence of controls ---------- */
+.ask-line {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem 0.6rem;
+  font-size: clamp(1.2rem, 2vw, 1.5rem); line-height: 1.6; margin: 28px 0 0; max-width: 60rem;
+  color: var(--dim);
+}
+.pick { position: relative; display: inline-flex; }
+.pick select {
+  appearance: none; -webkit-appearance: none; font: inherit; font-weight: 600; color: var(--star);
+  background: transparent; border: 0; border-bottom: 2px solid var(--line, var(--dim));
+  padding: 0 1.3em 2px 0; cursor: pointer; max-width: 78vw; text-overflow: ellipsis;
+}
+.pick::after {     /* the caret */
+  content: ""; position: absolute; right: 0.2em; top: 50%; width: 0.42em; height: 0.42em;
+  border-right: 2px solid var(--dim); border-bottom: 2px solid var(--dim);
+  transform: translateY(-75%) rotate(45deg); pointer-events: none;
+}
+.pick select:hover { color: #fff; }
+.pick select:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+.pick select option, .pick select optgroup { background: var(--night); color: var(--star); font-weight: 400; }
+.pick.a { --line: var(--a); }
+.pick.b { --line: var(--b); }
+.pick.bench { --line: var(--bench); }
+.pick.period { --line: var(--rule); }
+
+/* ---------- the answer ---------- */
+.result { margin-top: clamp(48px, 8vh, 88px); transition: opacity .2s ease; }
+.result[aria-busy="true"] { opacity: .55; }
+.finding .a { color: var(--a); } .finding .b { color: var(--b); }
+#period-note { margin: 12px 0 0; min-height: 1.5em; }
+
+.growth { margin: 44px 0 0; }
+.growth figcaption {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.4rem 2rem;
+  align-items: baseline; padding-bottom: 10px; border-bottom: 1px solid var(--rule);
+}
+.cap { font-family: var(--serif); font-weight: 600; font-size: 1.4rem; }
+.hover-read { color: var(--dim); font-size: 0.98rem; min-height: 1.5em; }
+.hover-read b { color: var(--star); font-weight: 600; }
+.hover-read i { font-style: normal; display: inline-block; width: 9px; height: 9px; border-radius: 50%;
+  background: var(--c); margin: 0 6px 0 14px; }
+.hover-read i:first-of-type { margin-left: 8px; }
+
+.chart { position: relative; height: clamp(260px, 42vh, 420px); margin-top: 8px; touch-action: pan-y; }
+.chart svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.chart text { fill: var(--dim); font-family: var(--sans); font-size: 13px; }
+.chart .grid { stroke: var(--rule); stroke-width: 1; }
+.chart .series { fill: none; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+.chart .series.bench { stroke-dasharray: 5 5; stroke-width: 1.6; }
+.chart .end { font-size: 14px; font-weight: 600; }
+.chart .cursor { stroke: var(--dim); stroke-width: 1; }
+.chart:focus-visible { outline-offset: 6px; }
+
+/* ---------- the table ---------- */
+.stats { width: 100%; border-collapse: collapse; margin-top: 56px; font-size: 1.05rem; }
+.stats th, .stats td { text-align: right; padding: 16px 0 14px 24px; border-bottom: 1px solid var(--rule);
+  vertical-align: top; }
+.stats th:first-child, .stats td:first-child { text-align: left; padding-left: 0; }
+.stats thead th { font-weight: 600; color: var(--star); font-size: 1rem; border-bottom-color: var(--dim); }
+.stats thead th .dot { display: inline-block; width: 18px; height: 2px; background: var(--c);
+  margin-right: 8px; translate: 0 -4px; }
+.stats thead th .dot.dash { background: repeating-linear-gradient(90deg, var(--c) 0 5px, transparent 5px 9px); }
+.stats tbody th { font-weight: 500; color: var(--star); text-align: left; padding-left: 0; }
+.stats tbody th small { display: block; color: var(--dim); font-weight: 400; font-size: 0.9rem; max-width: 30ch; }
+.stats td { font-size: 1.25rem; font-weight: 500; }
+.stats td small { display: block; color: var(--dim); font-size: 0.88rem; font-weight: 400; margin-top: 2px; }
+.stats td.lead { color: #fff; font-weight: 700; }
+.src { margin-top: 22px; }
+
+@media (max-width: 720px) {
+  .stats { font-size: 0.95rem; }
+  .stats th, .stats td { padding-left: 12px; }
+  .stats td { font-size: 1.05rem; }
+  .stats tbody th small, .stats td small { display: none; }
+}

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Try to time · Prism</title>
+<meta name="description" content="A game: back one Nifty factor index a year from 2007 and race a rival who never switches.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=IBM+Plex+Sans+Condensed:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/prism.css">
+<link rel="stylesheet" href="/compare/compare.css">
+<link rel="stylesheet" href="/games.css">
+</head>
+<body>
+<header class="mast wrap">
+  <a class="mark" href="/" aria-label="Prism home">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 21 20H3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M1 13.5 9.4 12M14.8 11.2l8.2-3M14.8 12.2l8.2-.6M14.8 13.2l8.2 2.4" stroke="url(#sp)" stroke-width="1.4" stroke-linecap="round"/><defs><linearGradient id="sp" x1="14" x2="23" y1="8" y2="16" gradientUnits="userSpaceOnUse"><stop stop-color="#8F7BFF"/><stop offset=".5" stop-color="#5FE0B0"/><stop offset="1" stop-color="#FF7A5C"/></linearGradient></defs></svg>
+    Prism
+  </a>
+  <nav aria-label="Main">
+    <a href="/#tools">Tools</a>
+    <a class="wide" href="/try-to-time/" aria-current="page">Try to time</a>
+    <a href="https://avinb.substack.com" rel="noopener">Writing</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <h1 class="question page-q">Can you pick next year's winning factor?</h1>
+  <p class="game-lede">Each year from 2007, back one of five Nifty 500 factor indices, knowing only what was known
+    at the time. A mystery rival bought one at the start and never switched. See who ends up with more.</p>
+
+  <div class="game loading" id="game">
+    <iframe id="frame" title="Try to time, the game"></iframe>
+    <p class="game-msg" id="msg" role="status"></p>
+  </div>
+
+  <details class="how">
+    <summary>How the game works</summary>
+    <ul>
+      <li><b>The field.</b> Nifty500 Momentum 50, Value 50, Quality 50, Low Volatility 50 and Growth 50, all total
+        return. The Nifty 500 is shown for reference but can't be picked.</li>
+      <li><b>No peeking.</b> Each year you see only what was known at the previous year-end: the last year, 3 and
+        5 years of returns, risk, worst falls and how often each has won.</li>
+      <li><b>Scoring.</b> 100 points for the winner, 50 for second, 20 for third, and a streak bonus of 25 a year
+        for back-to-back winners.</li>
+      <li><b>Your money.</b> ₹1 lakh moves into your pick each year.</li>
+      <li><b>The goal.</b> Beat your mystery rival, Momentum or Value drawn at random, held from the start. Its
+        identity stays hidden until the end.</li>
+      <li><b>Source.</b> NSE total return indices. Past returns don't predict future ones, which is rather the point.</li>
+    </ul>
+  </details>
+</main>
+
+<footer class="foot wrap">
+  <p>Prism is made by Avin Bhagwani. Free to use, no sign-up.</p>
+  <p><a href="https://avinb.substack.com" rel="noopener">Substack</a>
+    &nbsp; <a href="https://www.linkedin.com/in/avinbhagwani69/" rel="noopener">LinkedIn</a>
+    &nbsp; <a href="mailto:avinbhagwani69@gmail.com">Email</a></p>
+</footer>
+
+<script type="module">
+  import { gameFrame } from "/game-frame.js";
+  const load = gameFrame(document.getElementById("frame"), document.getElementById("game"), document.getElementById("msg"));
+  load("/play/try-to-time");
+</script>
+</body>
+</html>

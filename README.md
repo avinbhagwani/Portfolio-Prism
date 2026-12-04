@@ -20,3 +20,31 @@ Streamlit app converted from the Google Colab dashboard.
 pip install -r requirements.txt
 streamlit run app.py
 ```
+
+## New front end
+
+`web/` is a redesign of Prism as a custom site: a small FastAPI JSON API
+(`web/server.py`) over the same analysis in `core/`, and a static site in
+`web/site/` with no build step. Every tool is rebuilt:
+
+| Page | Path |
+|---|---|
+| Home: the spectrum of Nifty strategy index returns | `/` |
+| Compare indices | `/compare/` |
+| Factor analysis (any mutual fund, six factors) | `/factor/` |
+| Drawdowns (up to six indices or funds) | `/drawdowns/` |
+| Efficient frontier (with a history slider and track record) | `/frontier/` |
+| Try to time (game) | `/try-to-time/` |
+| Can you handle it? (game) | `/handle-it/` |
+
+The two games reuse `static/try-to-time.html` and `static/handle-it.html`;
+the server re-dresses them in the night palette when it serves them
+(`/play/...`). `/sky/` keeps an alternative night-sky home page.
+
+```bash
+uvicorn web.server:app --port 8600
+```
+
+The Dockerfile still runs the Streamlit app. To deploy the new site
+instead, change its `CMD` to
+`uvicorn web.server:app --host 0.0.0.0 --port $PORT`.

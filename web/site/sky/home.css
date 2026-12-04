@@ -1,0 +1,87 @@
+/* Home: the observatory. A star map of Nifty indices (x risk, y return),
+   a prism, and the spectrum of whichever star is chosen. Every star,
+   line and glow on this page stands for a number. */
+
+.hero { padding-top: clamp(28px, 6vh, 84px); padding-bottom: clamp(20px, 3vh, 36px); }
+.hero .lede { max-width: 52ch; }
+
+.obs { margin: 0 auto; }
+.obs-head {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 0.8rem 1.5rem; padding-bottom: 12px;
+}
+.obs-head figcaption { color: var(--dim); font-size: 1rem; }
+
+.stage { position: relative; touch-action: pan-y; border-radius: 4px; }
+.stage:focus-visible { outline-offset: 4px; }
+.stage svg { display: block; width: 100%; overflow: visible; }
+
+/* sky furniture: the risk/return grid is the chart's coordinate system */
+.stage .grid { stroke: #1D2463; stroke-width: 1; }
+.stage .axis { fill: var(--dim); font-family: var(--sans); font-size: 12.5px; }
+.stage .axis-title { fill: var(--dim); font-family: var(--sans); font-size: 13px; }
+.stage .const-line { stroke: #4A54A8; stroke-width: 1; stroke-opacity: .55; }
+.stage .const-name { fill: #B9C0EC; font-family: var(--serif); font-size: 17px; font-weight: 600; }
+
+/* stars */
+.stage .star { cursor: pointer; }
+.stage .star .glow { opacity: .35; }
+.stage .star .hit { fill: transparent; }
+.stage .star:hover .core { r: 5.5; }
+.stage .tag { fill: var(--star); font-family: var(--sans); font-size: 13.5px; font-weight: 500;
+  paint-order: stroke; stroke: var(--night); stroke-width: 4px; stroke-linejoin: round; pointer-events: none; }
+.stage .tag.ref { fill: var(--bench); }
+.stage .ring { fill: none; stroke: var(--star); stroke-width: 1.2; }
+
+/* the instrument: beam, prism, rays, spectrum */
+.stage .beam { stroke: #F4F5FF; stroke-width: 1.4; }
+.stage .glass { fill: url(#glass); stroke: #C9CDF2; stroke-width: 1.3; stroke-linejoin: round; }
+.stage .ray { fill: none; stroke-linecap: round; }
+.stage .draw { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); animation: draw .7s cubic-bezier(.3,.7,.2,1) forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.stage .plate { fill: var(--night-deep); stroke: var(--rule); }
+.stage .factor-name { fill: var(--star); font-family: var(--sans); font-size: 13.5px; font-weight: 500; }
+.stage .factor-val { fill: var(--dim); font-family: var(--sans); font-size: 12.5px; }
+
+/* the reading under the instrument */
+.reading { margin-top: 18px; min-height: 9rem; }
+.reading-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.6rem 1.6rem; }
+.star-pick { position: relative; display: inline-flex; }
+.star-pick select {
+  appearance: none; -webkit-appearance: none; font: inherit; font-family: var(--serif);
+  font-weight: 600; font-size: clamp(1.6rem, 3vw, 2.3rem); color: var(--star); background: transparent;
+  border: 0; border-bottom: 1px solid var(--rule); padding: 0 1.1em 2px 0; cursor: pointer; max-width: 88vw;
+}
+.star-pick::after { content: ""; position: absolute; right: 0.25em; top: 50%; width: 0.4em; height: 0.4em;
+  border-right: 2px solid var(--dim); border-bottom: 2px solid var(--dim);
+  transform: translateY(-75%) rotate(45deg); pointer-events: none; }
+.star-pick select option { background: var(--night); font-family: var(--sans); font-size: 1rem; }
+.compare-link { color: var(--dim); text-underline-offset: 4px; text-decoration-color: var(--rule); }
+.compare-link:hover { color: var(--star); text-decoration-color: var(--star); }
+.reading-text { font-size: 1.15rem; max-width: 62ch; margin: 12px 0 0; color: var(--dim); }
+.reading-text b { color: var(--star); font-weight: 600; }
+
+/* ---------- questions ---------- */
+.asks { padding-top: clamp(70px, 12vh, 140px); }
+.asks-h { font-family: var(--serif); font-weight: 500; font-size: 1.6rem; margin: 0 0 18px; color: var(--dim); }
+.asks-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.asks-list li { border-bottom: 1px solid var(--rule); }
+.ask {
+  display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 0.4rem 3rem;
+  align-items: baseline; padding: 26px 0 24px; text-decoration: none;
+}
+.ask-q { font-family: var(--serif); font-weight: 500; font-size: clamp(1.6rem, 3vw, 2.4rem);
+  line-height: 1.08; letter-spacing: -0.01em; }
+.ask-what { color: var(--dim); font-size: 1rem; max-width: 42ch; }
+.ask-what b { display: block; color: var(--star); font-weight: 600; margin-bottom: 2px; }
+.ask:hover .ask-q, .ask:focus-visible .ask-q { text-decoration: underline; text-decoration-thickness: 1px;
+  text-underline-offset: 6px; text-decoration-color: var(--dim); }
+.ask .where { display: block; margin-top: 6px; font-size: 0.9rem; color: var(--dim); }
+
+@media (max-width: 720px) {
+  .ask { grid-template-columns: 1fr; padding: 22px 0 20px; }
+  .obs-head { align-items: flex-start; }
+  .stage .const-name { font-size: 14px; }
+  .stage .factor-name { font-size: 11.5px; }
+  .stage .factor-val { font-size: 11px; }
+}

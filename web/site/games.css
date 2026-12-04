@@ -1,0 +1,13 @@
+/* The two games: a question, a line of setup, then the game itself in a
+   frame that grows with each screen. */
+.game-lede { color: var(--dim); font-size: 1.15rem; max-width: 56ch; margin: 1.1rem 0 0; }
+.game { margin-top: clamp(28px, 5vh, 52px); }
+.game iframe { display: block; width: 100%; height: 640px; border: 0; background: transparent;
+  transition: opacity .25s ease; }
+.game.loading iframe { opacity: .35; }
+.game-msg { color: var(--dim); min-height: 1.5em; margin: 10px 0 0; }
+.how { margin-top: 48px; border-top: 1px solid var(--rule); padding-top: 18px; max-width: var(--measure); }
+.how summary { cursor: pointer; font-family: var(--serif); font-weight: 600; font-size: 1.4rem; }
+.how ul { color: var(--dim); padding-left: 1.2rem; }
+.how li { margin: 0.5rem 0; }
+.how b { color: var(--star); font-weight: 600; }
