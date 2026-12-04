@@ -64,7 +64,7 @@ def render_try_to_time():
 
 HANDLE_CSS = """
 <style>
-.hi-step {font-size:0.78rem; letter-spacing:0.12em; text-transform:uppercase; color:#8A939E;
+.hi-step {font-size:0.78rem; letter-spacing:0.12em; text-transform:uppercase; color:#66707B;
   font-weight:600; margin:0 0 0.2rem 0;}
 </style>
 """

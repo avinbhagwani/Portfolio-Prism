@@ -50,7 +50,7 @@ CSS = """
 .ef-card h4 {font-size:0.9rem; font-weight:600; color:var(--c); margin:0 0 10px 0; padding:0;}
 .ef-nums {display:flex; gap:22px; margin-bottom:12px;}
 .ef-nums b {display:block; font-size:1.35rem; font-weight:600; color:#1B2533; line-height:1.15; font-variant-numeric:tabular-nums;}
-.ef-nums small {font-size:0.75rem; color:#8A939E;}
+.ef-nums small {font-size:0.75rem; color:#66707B;}
 .ef-bar {display:flex; height:10px; border-radius:5px; overflow:hidden; background:#F3F4F6; margin:2px 0 8px 0;}
 .ef-bar i {display:block; height:100%;}
 .ef-w {display:flex; flex-wrap:wrap; gap:3px 12px; font-size:0.8rem; color:#4A5562;}
@@ -58,40 +58,40 @@ CSS = """
 .ef-w i {display:inline-block; width:8px; height:8px; border-radius:2px; margin-right:5px;}
 .ef-w b {font-weight:600; margin-left:4px; color:#1B2533;}
 .ef-table {width:100%; border-collapse:collapse; font-size:0.92rem; margin-top:0.8rem;}
-.ef-table th {text-align:right; font-weight:500; color:#8A939E; font-size:0.74rem; letter-spacing:0.04em;
+.ef-table th {text-align:right; font-weight:500; color:#66707B; font-size:0.74rem; letter-spacing:0.04em;
   text-transform:uppercase; padding:8px 10px; border-bottom:1px solid #E6E9ED;}
 .ef-table th:first-child, .ef-table td:first-child {text-align:left;}
 .ef-table td {padding:10px 10px; border-bottom:1px solid #F0F2F5; color:#1B2533; text-align:right;
   font-variant-numeric:tabular-nums;}
-.ef-table td.muted {color:#8A939E;}
+.ef-table td.muted {color:#66707B;}
 .ef-table .dot {display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:8px;}
-.ef-table .was {display:block; font-size:0.74rem; color:#9AA3AE;}
+.ef-table .was {display:block; font-size:0.74rem; color:#66707B;}
 .ef-verdict {display:inline-block; font-size:0.76rem; font-weight:600; padding:2px 9px; border-radius:999px;
   margin-left:8px; vertical-align:2px; letter-spacing:0.02em;}
 .ef-verdict.yes {background:#EEF5EA; color:#4E7A43;} .ef-verdict.no {background:#FBEDEA; color:#A5443A;}
-.ef-verdict.wait {background:#FBF3E4; color:#9A6B1E;}
-.ef-window {font-size:0.82rem; color:#6B7480; margin:0.1rem 0 0 0;}
+.ef-verdict.wait {background:#FBF3E4; color:#8A5F18;}
+.ef-window {font-size:0.82rem; color:#5F6975; margin:0.1rem 0 0 0;}
 .ef-window b {color:#1B2533; font-weight:600;}
 .ef-stat {display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:14px; margin:1rem 0 0.6rem 0;}
 .ef-stat div {background:#F7F8FA; border-radius:10px; padding:12px 14px;}
 .ef-stat b {display:block; font-size:1.5rem; font-weight:600; color:#1B2533; line-height:1.1;}
-.ef-stat small {font-size:0.78rem; color:#6B7480;}
+.ef-stat small {font-size:0.78rem; color:#5F6975;}
 .ef-panel {display:flex; align-items:baseline; gap:10px; padding:0 0 6px 2px; border-bottom:2px solid #E6E9ED;
   margin-bottom:6px;}
 .ef-panel b {font-size:0.92rem; font-weight:600; color:#1B2533;}
-.ef-panel span {font-size:0.82rem; color:#8A939E;}
+.ef-panel span {font-size:0.82rem; color:#66707B;}
 .ef-panel.next {border-bottom-color:#1F4E79;}
 .ef-panel.next b {color:#1F4E79;}
 .ef-promise {display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; margin:0.6rem 0 0.4rem 0;}
 .ef-promise > div {border-left:3px solid var(--c); background:#F7F8FA; border-radius:0 8px 8px 0; padding:9px 12px;}
 .ef-promise h5 {font-size:0.78rem; font-weight:600; color:var(--c); margin:0 0 3px 0; padding:0;}
 .ef-promise p {margin:0; display:flex; align-items:baseline; gap:6px; font-variant-numeric:tabular-nums;}
-.ef-promise .was {color:#9AA3AE; font-size:0.95rem; text-decoration:line-through; text-decoration-color:#C9CFD6;}
-.ef-promise i {font-style:normal; color:#9AA3AE;}
+.ef-promise .was {color:#66707B; font-size:0.95rem; text-decoration:line-through; text-decoration-color:#C9CFD6;}
+.ef-promise i {font-style:normal; color:#66707B;}
 .ef-promise b {font-size:1.15rem; font-weight:600; color:#1B2533;}
 .ef-promise em {font-style:normal; font-size:0.78rem; font-weight:600; margin-left:auto;}
 .ef-promise em.up {color:#4E7A43;} .ef-promise em.down {color:#A5443A;}
-.ef-promise small {display:block; font-size:0.74rem; color:#8A939E; line-height:1.4; margin-top:2px;}
+.ef-promise small {display:block; font-size:0.74rem; color:#66707B; line-height:1.4; margin-top:2px;}
 .st-key-ef_steps button {border-radius:999px !important; min-height:0 !important; padding:0.15rem 0.55rem !important;}
 </style>
 """

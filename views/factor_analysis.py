@@ -33,6 +33,7 @@ from views import tutorial
 from views.factor_indexes import CSS as FBI_CSS
 
 MAX_FUNDS = 10
+EXAMPLE_FUND = "parag parikh flexi cap"   # shown on a first visit
 ROLL = {"1Y": 12, "2Y": 24, "3Y": 36, "5Y": 60}
 
 # what a positive / negative exposure means, in plain words
@@ -51,23 +52,23 @@ CSS = """
 <style>
 .fa-cards {display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; margin:1.4rem 0 0.4rem 0;}
 .fa-card {border:1px solid #E6E9ED; border-radius:10px; padding:14px 18px 16px 18px; background:#fff;}
-.fa-card small {display:block; font-size:0.78rem; color:#8A939E; font-weight:500; margin-bottom:6px;}
+.fa-card small {display:block; font-size:0.78rem; color:#66707B; font-weight:500; margin-bottom:6px;}
 .fa-card b {font-size:1.9rem; font-weight:600; color:#1B2533; letter-spacing:-0.02em;
   font-variant-numeric:tabular-nums;}
-.fa-card span {display:block; font-size:0.82rem; color:#6B7480; margin-top:4px;}
+.fa-card span {display:block; font-size:0.82rem; color:#5F6975; margin-top:4px;}
 .fa-card span.good {color:#2E7D4F;} .fa-card span.bad {color:#B54A3C;}
 .fa-table {width:100%; border-collapse:collapse; font-size:0.92rem; margin-top:0.6rem;}
-.fa-table th {text-align:left; font-weight:500; color:#8A939E; font-size:0.76rem; letter-spacing:0.04em;
+.fa-table th {text-align:left; font-weight:500; color:#66707B; font-size:0.76rem; letter-spacing:0.04em;
   text-transform:uppercase; padding:8px 10px; border-bottom:1px solid #E6E9ED;}
 .fa-table td {padding:11px 10px; border-bottom:1px solid #F0F2F5; color:#1B2533; vertical-align:top;
   font-variant-numeric:tabular-nums;}
-.fa-table td.muted {color:#8A939E;}
+.fa-table td.muted {color:#66707B;}
 .fa-pill {display:inline-block; font-size:0.74rem; font-weight:600; padding:2px 9px; border-radius:999px;}
 .fa-pill.strong {background:#E8F0F8; color:#1F4E79;} .fa-pill.some {background:#F1F4F7; color:#4A5562;}
-.fa-pill.weak {background:#F6F7F8; color:#9AA3AE;}
+.fa-pill.weak {background:#F6F7F8; color:#66707B;}
 .fa-total {font-size:0.9rem; font-weight:500; margin:0.4rem 0 0 0;}
 .fa-total.ok {color:#2E7D4F;} .fa-total.bad {color:#B54A3C;}
-.fa-empty {color:#6B7480; font-size:0.98rem; margin:1.6rem 0;}
+.fa-empty {color:#5F6975; font-size:0.98rem; margin:1.6rem 0;}
 </style>
 """
 
@@ -88,6 +89,12 @@ def render():
         unsafe_allow_html=True,
     )
     tutorial.launcher("factor-analysis")
+
+    # First visit: open on a worked example, as the other tools do, rather
+    # than an empty form. Once the visitor types, their search takes over.
+    if "fa_q" not in st.session_state:
+        st.session_state["fa_q"] = EXAMPLE_FUND
+        st.session_state["fa_one_ran"] = True
 
     with st.container(key="controls_fa"):
         c1, c2 = st.columns([1.4, 3], vertical_alignment="bottom")
@@ -154,6 +161,8 @@ def _dates_row(dates, key):
 def _fund_inputs():
     term = st.text_input("Fund", placeholder="Type at least 3 letters of a fund name", key="fa_q")
     matches = search_funds(term)
+    if term == EXAMPLE_FUND:
+        st.caption("An example to start with. Type any fund name and press Enter to analyse it instead.")
     if not term or len(term.strip()) < 3:
         st.caption("Search by any part of the name, for example “parag flexi” or “nifty 50 index”.")
         return None

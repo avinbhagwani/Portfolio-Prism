@@ -104,8 +104,10 @@ def render():
         "tour": "New here? Start with the tour",
         # the page just left, so the system can zoom back out of its world
         "from": st.session_state.get("solar_from"),
-        "stats": [[n_idx, "Nifty equity indices"], [years, "years of history"],
-                  [n_models, "factor models"], ["Free", "to use"]],
+        # [value, label, short label for narrow screens]
+        "stats": [[n_idx, "Nifty equity indices", "indices"],
+                  [years, "years of history", "years"],
+                  [n_models, "factor models", "models"], ["Free", "to use", "to use"]],
     }
     with st.container(key="solar_stage"):
         st.iframe(_template().replace("__DATA__", json.dumps(data)), height=700)

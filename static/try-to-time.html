@@ -8,7 +8,7 @@
 @font-face { font-family: Inter; src: url("/app/static/fonts/Inter-SemiBold.woff2") format("woff2"); font-weight: 600; }
 @font-face { font-family: Inter; src: url("/app/static/fonts/Inter-Bold.woff2") format("woff2"); font-weight: 700; }
 :root {
-  --ink: #1B2533; --ink2: #4A5562; --muted: #8A939E; --line: #E7EBF0; --soft: #F6F8FA;
+  --ink: #1B2533; --ink2: #4A5562; --muted: #66707B; --line: #E7EBF0; --soft: #F6F8FA;
   --navy: #1F4E79; --gold: #C9A25A; --good: #2E7D4F; --bad: #B4483C;
   --ease: cubic-bezier(.2,.8,.2,1);
 }
@@ -146,7 +146,7 @@ button { font: inherit; cursor: pointer; }
   margin-left: 8px; display: none; }
 .rrow .badge.show { display: inline-block; animation: badgein .45s var(--ease) both; }
 @keyframes badgein { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
-.badge.win { background: #FBF1DE; color: #9A6B1E; }
+.badge.win { background: #FBF1DE; color: #8A5F18; }
 .badge.you { background: #EAF0F6; color: var(--navy); }
 .rrow.winner .sw { box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--gold); }
 .rrow.mine .nm b { color: var(--navy); }
@@ -198,11 +198,11 @@ button { font: inherit; cursor: pointer; }
 .srow.me .sbar i { background: var(--navy); }
 .srow.mix .sbar i { background: var(--gold); }
 .srow.rival .lbl { color: var(--ink); font-weight: 600; }
-.srow.rival .sbar i { background: var(--rc, #9A6B1E); }
+.srow.rival .sbar i { background: var(--rc, #8A5F18); }
 .tile.rival { background: #FBF5EA; }
-.tile.rival b { color: #9A6B1E; }
+.tile.rival b { color: #8A5F18; }
 .goal-line { font-size: 13px; color: var(--ink2); margin-top: 4px; }
-.goal-line b { color: #9A6B1E; }
+.goal-line b { color: #8A5F18; }
 .ht-goal .ht-t { font-size: 32px; }
 .srow .sv { font-size: 14px; font-weight: 600; text-align: right; }
 .stats { display: flex; gap: 8px; flex-wrap: wrap; margin: 22px 0 22px 0; }
@@ -815,7 +815,7 @@ const D = __DATA__;
     const ticks = yrs.filter((y, i) => i === 0 || i === n - 1 || (y % 5 === 0));
     let svg = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">`;
     svg += `<line x1="${pl}" x2="${W - pr}" y1="${yv(START)}" y2="${yv(START)}" stroke="#E7EBF0" stroke-dasharray="3 4"/>`;
-    ticks.forEach(t => { const i = yrs.indexOf(t); svg += `<text x="${x(i)}" y="${H - 4}" font-size="10.5" fill="#8A939E" text-anchor="middle">${t === S.first - 1 ? "Start" : t}</text>`; });
+    ticks.forEach(t => { const i = yrs.indexOf(t); svg += `<text x="${x(i)}" y="${H - 4}" font-size="10.5" fill="#66707B" text-anchor="middle">${t === S.first - 1 ? "Start" : t}</text>`; });
     series.forEach((s, j) => {
       const d = s.path.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${yv(v).toFixed(1)}`).join("");
       svg += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${s.w}" stroke-linecap="round" stroke-linejoin="round"
@@ -849,8 +849,8 @@ const D = __DATA__;
         <g class="a-pop" style="animation-delay:.7s"><rect x="232" y="56" width="62" height="66" rx="10" fill="#fff" stroke="#D5DCE3"/>
           <rect x="232" y="56" width="62" height="18" rx="9" fill="#D23F4A"/><rect x="232" y="66" width="62" height="8" fill="#D23F4A"/>
           ${T(263, 107, 17, 700, "#1B2533", 'text-anchor="middle"')}${first - 1}</text></g>
-        <g class="a-pop" style="animation-delay:.95s">${T(263, 146, 11, 600, "#6B7480", 'text-anchor="middle"')}Your move next</text></g></svg>` },
-    { tint: "#FBF3E4", accent: "#9A6B1E", title: "Read the clues",
+        <g class="a-pop" style="animation-delay:.95s">${T(263, 146, 11, 600, "#5F6975", 'text-anchor="middle"')}Your move next</text></g></svg>` },
+    { tint: "#FBF3E4", accent: "#8A5F18", title: "Read the clues",
       text: `Each year you only see what was known then: last year's return, <b>3- and 5-year returns</b>, <b>risk</b>, the <b>worst fall</b> and how often each has won. Click a column to sort.`,
       svg: `<svg viewBox="0 0 320 220">
         <rect x="24" y="22" width="272" height="176" rx="14" fill="#fff"/>
@@ -859,7 +859,7 @@ const D = __DATA__;
           <rect class="a-grow" style="animation-delay:${.4 + i * .1}s" x="130" y="${49 + i * 40}" width="${[70, 46, 88, 58][i]}" height="10" rx="5" fill="${c}" opacity=".75"/>
           <rect class="a-grow" style="animation-delay:${.55 + i * .1}s" x="228" y="${49 + i * 40}" width="${[38, 52, 30, 44][i]}" height="10" rx="5" fill="#C9D2DC"/></g>`).join("")}
         <g class="a-scan"><rect x="30" y="38" width="260" height="32" rx="9" fill="none" stroke="#C08A2E" stroke-width="2.5"/></g>
-        <g class="a-pop" style="animation-delay:1s">${T(130, 40, 9.5, 600, "#8A939E")}RETURN</text>${T(228, 40, 9.5, 600, "#8A939E")}RISK</text></g></svg>` },
+        <g class="a-pop" style="animation-delay:1s">${T(130, 40, 9.5, 600, "#66707B")}RETURN</text>${T(228, 40, 9.5, 600, "#66707B")}RISK</text></g></svg>` },
     { tint: "#EEF6F0", accent: "#2E7D4F", title: "Back one index",
       text: `Click the one you think will <b>win the coming year</b>, then press <b>Lock it in</b>. Your money moves fully into it for that year.`,
       svg: `<svg viewBox="0 0 320 220">
@@ -879,7 +879,7 @@ const D = __DATA__;
           <rect class="a-grow" style="animation-delay:${.2 + i * .08}s" x="70" y="${30 + i * 36}" width="${w}" height="20" rx="6" fill="${IDXC[k][1]}"/></g>`).join("")}
         <g class="a-pop" style="animation-delay:1.3s"><circle cx="50" cy="40" r="13" fill="none" stroke="#C9A25A" stroke-width="2.5"/></g>
         <g class="a-float" style="animation-delay:1.45s; animation-iteration-count: infinite">${T(286, 46, 16, 800, "#2E7D4F", 'text-anchor="end"')}+100</text></g></svg>` },
-    { goal: true, tint: "#FBF3E4", accent: "#9A6B1E", title: "Your goal: beat the mystery rival",
+    { goal: true, tint: "#FBF3E4", accent: "#8A5F18", title: "Your goal: beat the mystery rival",
       text: `One index has been secretly drawn as your rival: <b>either Momentum or Value</b>, at random. It buys at the start of ${first} and <b>never switches</b>.
         Your ₹1 lakh moves to a new pick every year. <b>Finish with more money than the rival and you win.</b>
         You won't know which one it is until the end. Points are just for bragging; the money decides it.`,
@@ -887,8 +887,8 @@ const D = __DATA__;
         <line x1="28" y1="186" x2="292" y2="186" stroke="#E7EBF0"/>
         <path class="a-draw" pathLength="1" d="M28 170 C70 160 90 120 120 128 S170 80 200 96 S250 52 284 50" fill="none" stroke="#B8A27A" stroke-width="3" stroke-dasharray="1" stroke-linecap="round"/>
         <path class="a-draw" style="animation-delay:.25s" pathLength="1" d="M28 170 C60 176 80 110 110 140 S150 60 180 112 S240 40 284 70" fill="none" stroke="#1F4E79" stroke-width="3" stroke-linecap="round"/>
-        <g class="a-pop" style="animation-delay:1.6s"><circle cx="266" cy="30" r="13" fill="#9A6B1E"/>${T(266, 35, 14, 800, "#fff", 'text-anchor="middle"')}?</text>
-          ${T(246, 35, 12, 700, "#9A6B1E", 'text-anchor="end"')}Rival</text>${T(288, 92, 12, 700, "#1F4E79", 'text-anchor="end"')}You</text></g>
+        <g class="a-pop" style="animation-delay:1.6s"><circle cx="266" cy="30" r="13" fill="#8A5F18"/>${T(266, 35, 14, 800, "#fff", 'text-anchor="middle"')}?</text>
+          ${T(246, 35, 12, 700, "#8A5F18", 'text-anchor="end"')}Rival</text>${T(288, 92, 12, 700, "#1F4E79", 'text-anchor="end"')}You</text></g>
         <g class="a-pop" style="animation-delay:1.8s"><line x1="300" y1="30" x2="300" y2="186" stroke="#1B2533" stroke-width="2"/>
           <path d="M300 30 h16 v10 h-16" fill="#1B2533"/></g></svg>` },
   ];

@@ -21,8 +21,10 @@ Design rules:
 import streamlit as st
 
 INK = "#14212E"
-MUTED = "#5F6975"
-FAINT = "#959DA8"
+# MUTED and FAINT are text colours: both keep 4.5:1 (WCAG AA) on white
+# and on MIST. FAINT steps back by size and weight, not by going paler.
+MUTED = "#525C68"
+FAINT = "#66707B"
 LINE = "#E7E3DA"
 MIST = "#F6F4EF"      # warm paper
 NAVY = "#1F4E79"

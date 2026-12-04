@@ -19,7 +19,7 @@ def pretty_name(name):
     return _index_name(name) if name.isupper() else name
 
 INK = "#1B2533"
-MUTED = "#6B7480"
+MUTED = "#5F6975"
 FAINT = "#9AA3AE"
 GRID = "#EEF0F3"
 ZERO = "#C9CFD6"

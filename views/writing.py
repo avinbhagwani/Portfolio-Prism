@@ -37,41 +37,41 @@ CSS = """
   color:#1F4E79; font-weight:600; margin:0 0 0.35rem 0;}
 .pw-title {font-size:2.1rem; font-weight:600; color:#1B2533; line-height:1.15;
   margin:0 0 0.5rem 0; letter-spacing:-0.01em;}
-.pw-sub {color:#6B7480; font-size:1rem; margin:0 0 1.2rem 0; max-width:44rem;}
-.pw-meta {font-size:0.8rem; color:#8A939E; letter-spacing:0.02em; margin:0 0 0.35rem 0;}
+.pw-sub {color:#5F6975; font-size:1rem; margin:0 0 1.2rem 0; max-width:44rem;}
+.pw-meta {font-size:0.8rem; color:#66707B; letter-spacing:0.02em; margin:0 0 0.35rem 0;}
 .pw-card-title {font-size:1.12rem; font-weight:600; color:#1B2533; line-height:1.3;
   margin:0.2rem 0 0.35rem 0;}
-.pw-card-sub {font-size:0.92rem; color:#6B7480; line-height:1.5; margin:0 0 0.6rem 0;
+.pw-card-sub {font-size:0.92rem; color:#5F6975; line-height:1.5; margin:0 0 0.6rem 0;
   display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;}
 .pw-feat-title {font-size:1.7rem; font-weight:600; color:#1B2533; line-height:1.2;
   margin:0.3rem 0 0.6rem 0; letter-spacing:-0.01em;}
 .pw-feat-sub {font-size:1.02rem; color:#4A5562; line-height:1.55; margin:0 0 1rem 0;}
-.pw-pill {display:inline-block; background:#FBF3E4; color:#9A6B1E; font-size:0.72rem;
+.pw-pill {display:inline-block; background:#FBF3E4; color:#8A5F18; font-size:0.72rem;
   font-weight:600; letter-spacing:0.06em; text-transform:uppercase; padding:3px 9px;
   border-radius:999px; margin-bottom:0.4rem;}
-.pw-section {font-size:0.82rem; color:#6B7480; font-weight:500; margin:2.2rem 0 0.6rem 0;}
+.pw-section {font-size:0.82rem; color:#5F6975; font-weight:500; margin:2.2rem 0 0.6rem 0;}
 .pw-a-title {font-size:2.4rem; font-weight:700; color:#1B2533; line-height:1.15;
   letter-spacing:-0.015em; margin:0.6rem 0 0.6rem 0; max-width:46rem;}
 .pw-a-sub {font-size:1.2rem; color:#4A5562; line-height:1.5; margin:0 0 1rem 0; max-width:46rem;}
-.pw-byline {font-size:0.9rem; color:#6B7480; margin:0 0 1.2rem 0;}
+.pw-byline {font-size:0.9rem; color:#5F6975; margin:0 0 1.2rem 0;}
 .pw-byline b {color:#1B2533; font-weight:600;}
 .pw-cta {border:1px solid #E6E9ED; border-left:3px solid #C08A2E; border-radius:10px;
   padding:16px 20px; background:#FFFBF4; margin:1.6rem 0 0.6rem 0;}
 .pw-cta b {display:block; color:#1B2533; font-size:1rem; margin-bottom:2px;}
-.pw-cta span {color:#6B7480; font-size:0.9rem;}
+.pw-cta span {color:#5F6975; font-size:0.9rem;}
 .pw-continue {border:1px solid #E6E9ED; border-radius:14px; padding:22px 24px 6px 24px;
   margin:0.4rem 0 0.8rem 0; max-width:46rem;
   background:linear-gradient(180deg, #FFFFFF 0%, #F7F9FB 100%);}
-.pw-continue-meta {font-size:0.78rem; color:#9A6B1E; font-weight:600; letter-spacing:0.04em;
+.pw-continue-meta {font-size:0.78rem; color:#8A5F18; font-weight:600; letter-spacing:0.04em;
   text-transform:uppercase; margin-bottom:4px;}
 .pw-continue-title {font-size:1.35rem; font-weight:600; color:#1B2533; margin-bottom:4px;}
-.pw-continue-sub {font-size:0.95rem; color:#6B7480; margin-bottom:12px;}
+.pw-continue-sub {font-size:0.95rem; color:#5F6975; margin-bottom:12px;}
 .pw-empty {border:1px dashed #D5DAE0; border-radius:12px; padding:28px; text-align:center;
-  color:#6B7480;}
+  color:#5F6975;}
 .pw-h2 {font-size:1.45rem; font-weight:600; color:#1B2533; letter-spacing:-0.01em;
   margin:2.4rem 0 0.15rem 0; display:flex; align-items:baseline; gap:0.6rem;}
-.pw-h2 .pw-count {font-size:0.8rem; font-weight:500; color:#8A939E; letter-spacing:0.02em;}
-.pw-h2-sub {color:#6B7480; font-size:0.95rem; margin:0 0 1rem 0;}
+.pw-h2 .pw-count {font-size:0.8rem; font-weight:500; color:#66707B; letter-spacing:0.02em;}
+.pw-h2-sub {color:#5F6975; font-size:0.95rem; margin:0 0 1rem 0;}
 .pw-divider {border:none; border-top:1px solid var(--line, #E6E9ED); margin:2.6rem 0 0 0;}
 .pw-notes {display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr));
   gap:16px; align-items:start;}
@@ -82,7 +82,7 @@ CSS = """
 .pw-note:hover {transform:translateY(-2px); border-color:#D9D3C5;
   box-shadow:0 10px 24px -14px rgba(20,33,46,.28);}
 .pw-note-head {display:flex; align-items:center; gap:8px; margin-bottom:8px;
-  font-size:0.8rem; color:#8A939E;}
+  font-size:0.8rem; color:#66707B;}
 .pw-note-head b {color:#1B2533; font-weight:600; font-size:0.86rem;}
 .pw-note-text {font-size:0.95rem; line-height:1.55; color:#1B2533;
   display:-webkit-box; -webkit-line-clamp:9; -webkit-box-orient:vertical; overflow:hidden;}
@@ -91,8 +91,8 @@ CSS = """
 .pw-note-img {width:100%; max-height:240px; object-fit:cover; object-position:top;
   border-radius:10px; margin-top:10px; display:block; border:1px solid var(--line, #E6E9ED);}
 .pw-note-foot {display:flex; justify-content:space-between; align-items:center;
-  margin-top:10px; font-size:0.8rem; color:#8A939E;}
-.pw-note-foot span.pw-go {color:#9A6B1E; font-weight:600;}
+  margin-top:10px; font-size:0.8rem; color:#66707B;}
+.pw-note-foot span.pw-go {color:#8A5F18; font-weight:600;}
 @media (prefers-reduced-motion: reduce) {.pw-note {transition:none;} .pw-note:hover {transform:none;}}
 </style>
 """
@@ -115,7 +115,7 @@ ARTICLE_CSS = """
 .pw-article img {max-width: 100%; height: auto; border-radius: 10px; display: block;
   margin: 0.4em auto;}
 .pw-article figure, .pw-article .captioned-image-container {margin: 1.6em 0;}
-.pw-article figcaption, .pw-article .image-caption {font-size: 0.86rem; color: #8A939E;
+.pw-article figcaption, .pw-article .image-caption {font-size: 0.86rem; color: #66707B;
   text-align: center; margin-top: 0.5em;}
 .pw-article blockquote {border-left: 3px solid #C08A2E; margin: 1.4em 0; padding: 0.2em 0 0.2em 1.1em;
   color: #4A5562; font-style: italic;}

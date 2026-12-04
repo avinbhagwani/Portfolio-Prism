@@ -109,7 +109,7 @@ INTRO_HTML = """
 }
 .pi-tag {
   font-family: Inter, sans-serif; font-size: 13px; letter-spacing: 0.04em;
-  color: #6B7480; opacity: 0; animation: pi-fade 0.6s ease 1.85s forwards;
+  color: #5F6975; opacity: 0; animation: pi-fade 0.6s ease 1.85s forwards;
 }
 .pi-rule {
   width: 0; height: 2px; margin: 12px auto 12px auto; border-radius: 2px;

@@ -41,9 +41,9 @@ canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block
 .bar .live::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%;
   background: #D9B36A; margin-right: .7em; vertical-align: 1px; animation: live 2.4s ease-in-out infinite; }
 @keyframes live { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
-.bar .stats { white-space: nowrap; }
+.bar .stats { white-space: nowrap; flex: 1 1 auto; min-width: 0; overflow: hidden; }
 .bar .stats span + span::before { content: "/"; margin: 0 .9em; color: #33475C; }
-.bar .hint { transition: opacity .8s ease; white-space: nowrap; padding-right: 13.5rem; }
+.bar .hint { transition: opacity .8s ease; white-space: nowrap; flex: none; }
 .bar .hint.gone { opacity: 0; }
 .mark { position: absolute; width: 16px; height: 16px; pointer-events: none; border: 0 solid rgba(159,178,198,.38); }
 .mark.tl { left: 14px; top: calc(var(--bar) + 12px); border-width: 1px 0 0 1px; }
@@ -75,7 +75,9 @@ canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block
   letter-spacing: .2em; text-transform: uppercase; color: var(--c); max-height: 0; opacity: 0; overflow: hidden;
   transition: max-height .25s ease, opacity .25s ease, margin .25s ease; }
 .w .lab b { display: block; font-family: var(--mono); font-weight: 500; font-size: .64rem;
-  letter-spacing: .16em; text-transform: uppercase; color: #AFC0D1; transition: color .2s ease;
+  letter-spacing: .16em; text-transform: uppercase; transition: color .2s ease;
+  /* tinted with the world's own colour, so a label is easy to pair with its world */
+  color: #AFC0D1; color: color-mix(in srgb, var(--c) 38%, #C9D4DF);
   text-shadow: 0 0 10px rgba(3,6,11,.9); }
 .w .lab i { display: block; font-style: normal; font-size: .8rem; line-height: 1.35; color: #C9D4DF;
   max-height: 0; opacity: 0; overflow: hidden; transition: max-height .25s ease, opacity .25s ease, margin .25s ease; }
@@ -92,9 +94,9 @@ canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block
 .w.on .lab u { max-height: 2em; opacity: 1; margin-top: 7px; }
 .w.back .lab { opacity: .62; }
 .w.soon { cursor: default; }
-.w.soon .lab b { color: #5D7389; }
+.w.soon .lab b { color: #8396AB; }
 .w.soon .lab s { display: block; text-decoration: none; font-family: var(--mono); font-size: .58rem;
-  letter-spacing: .12em; text-transform: uppercase; color: #46607A; margin-top: 3px; }
+  letter-spacing: .12em; text-transform: uppercase; color: #6C8299; margin-top: 3px; }
 .w.star .lab { opacity: 0; }
 .w.star.on .lab { opacity: 1; }
 .leaving .w .lab, .leaving .head, .leaving .bar > *, .leaving .mark { opacity: 0 !important; transition: opacity .3s ease; }
@@ -106,13 +108,14 @@ canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block
 @media (max-width: 1320px) { .bar .hint { display: none; } }
 @media (max-width: 640px) {
   .head { top: calc(var(--bar) + 22px); }
-  .w .lab b { font-size: .56rem; letter-spacing: .08em; }
+  .w .lab b { font-size: .6rem; letter-spacing: .08em; }
+  .w .lab { padding: 4px 6px 5px; }
   .w.soon .lab { display: none; }
   .head p { font-size: .88rem; }
-  .bar { font-size: .56rem; letter-spacing: .1em; }
+  .bar { font-size: .6rem; letter-spacing: .08em; }
   .bar.top { padding-left: 56px; }
   .bar.top .sys { display: none; }
-  .bar .stats span:nth-child(n+3) { display: none; }
+  .bar .stats span + span::before { margin: 0 .6em; }
 }
 @media (prefers-reduced-motion: reduce) {
   .head, .bar { animation: none; opacity: 1; }
@@ -171,7 +174,30 @@ const SOON_LOOK = [
 const ORBITS = [0.25, 0.38, 0.51, 0.65, 0.81, 0.97];
 
 document.getElementById("lede").textContent = D.lede;
-document.getElementById("stats").innerHTML = D.stats.map(s => `<span><b>${s[0]}</b> ${s[1]}</span>`).join("");
+/* Stats: full labels when they fit, short ones when they don't, and only
+   then drop from the end. Re-run on every resize. */
+const statsEl = document.getElementById("stats"), botBar = document.querySelector(".bar.bot");
+function renderStats() {
+  for (const k of [1, 2]) {
+    statsEl.innerHTML = D.stats.map(s => `<span><b>${s[0]}</b> ${s[k] || s[1]}</span>`).join("");
+    if (statsEl.scrollWidth <= statsEl.clientWidth + 1) return;
+  }
+  const spans = [...statsEl.children];
+  for (let i = spans.length - 1; i > 0 && statsEl.scrollWidth > statsEl.clientWidth + 1; i--) spans[i].remove();
+}
+/* The tour pill (a Streamlit button in the parent page) sits inside the
+   bottom bar on wider screens: keep the bar's text clear of it. */
+function reservePill() {
+  let pad = 0;
+  try {
+    const pill = window.parent.document.querySelector('[class*="st-key-tutpill_"][class*="home"]');
+    if (pill && window.parent.innerWidth > 640) pad = Math.ceil(pill.getBoundingClientRect().width) + 24;
+  } catch (e) {}
+  const pr = pad ? `calc(clamp(20px, 4vw, 56px) + ${pad}px)` : "";
+  if (botBar.style.paddingRight !== pr) botBar.style.paddingRight = pr;
+}
+function fitBar() { reservePill(); renderStats(); }
+[0, 400, 1500].forEach(ms => setTimeout(fitBar, ms));   /* the pill renders after this frame */
 document.getElementById("count").innerHTML =
   `<b>${String(D.worlds.length).padStart(2, "0")}</b> worlds charted &nbsp;/&nbsp; <b>${String(D.soon.length).padStart(2, "0")}</b> on approach`;
 
@@ -270,9 +296,13 @@ function cameraApply() {
 }
 
 /* ---------- layout ---------- */
-let W = 0, H = 0, dpr = 1, cx = 0, cy = 0, A = 0, squash = 0.46, unit = 1, stars = [];
+let W = 0, H = 0, dpr = 1, cx = 0, cy = 0, A = 0, squash = 0.46, unit = 1, stars = [], barH = 0, headBox = [0, 0, 0, 0];
 function resize() {
   W = stage.clientWidth; H = stage.clientHeight; dpr = Math.min(window.devicePixelRatio || 1, 2);
+  barH = document.querySelector(".bar").offsetHeight;
+  /* the headline and lede: labels keep off them too */
+  const hd = document.querySelector(".head"), hb = hd.getBoundingClientRect();
+  headBox = [hd.offsetLeft, hd.offsetTop, hd.offsetLeft + hb.width, hd.offsetTop + hb.height];
   cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
   const portrait = W < H * 0.85;
   if (portrait) {
@@ -330,8 +360,8 @@ function paintBackdrop(rnd) {
     b.fillRect(rnd() * w, rnd() * h, r, r);
   }
 }
-addEventListener("resize", resize); resize();
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => worlds.forEach(o => { o.lw = 0; }));
+addEventListener("resize", () => { resize(); fitBar(); }); resize();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { worlds.forEach(o => { o.lw = 0; }); fitBar(); });
 
 /* ---------- pointer: parallax, drag to spin ---------- */
 let mx = 0, my = 0, spin = 0, spinV = 0, dragging = false, lastX = 0, moved = 0;
@@ -562,22 +592,64 @@ function place(o) {
   o.depth = Math.sin(th); o.th = th;
   o.r = o.size * unit * (1 + 0.16 * o.depth);
 }
-function layoutLabel(o) {
+/* Labels go below their world by default, else above, right or left:
+   whichever overlaps least with other labels, worlds, the star's glare
+   and the bars. A label keeps its side while that side stays clear, so
+   labels don't flick from side to side as the worlds turn. */
+const SIDES = ["below", "above", "right", "left"];
+function overlap(q, k) {
+  const w = Math.min(q[2], k[2]) - Math.max(q[0], k[0]), h = Math.min(q[3], k[3]) - Math.max(q[1], k[1]);
+  return w > 0 && h > 0 ? w * h : 0;
+}
+function layoutLabel(o, again) {
   const r = o.r * (1 + o.hover * 0.28), hit = Math.max(44, r * 2 + 18);
   o.hit.style.width = o.hit.style.height = hit + "px";
-  /* keep the label on screen when its world is near an edge */
   if (!o.lw) { o.lw = o.lab.offsetWidth; o.lh = o.lab.offsetHeight; }
-  const half = o.lw / 2 + 10;
-  const shift = Math.max(half - o.x, 0) - Math.max(o.x + half - W, 0);
-  o.lab.style.transform = `translateX(calc(-50% + ${shift.toFixed(1)}px))`;
-  /* below its world by default; above when that would sit on another label or world */
-  const gap = r + (o.sun ? 12 : 7) + (o.sun ? 0 : o.hover * (Math.max(9, o.r * 1.28) * 0.95 + 18)), x0 = o.x + shift - o.lw / 2, x1 = x0 + o.lw;
-  const rect = up => up ? [x0, o.y - gap - o.lh, x1, o.y - gap] : [x0, o.y + gap, x1, o.y + gap + o.lh];
-  const clash = q => taken.some(k => k.o !== o && q[0] < k[2] && q[2] > k[0] && q[1] < k[3] && q[3] > k[1]);
-  let q = rect(false);
-  if (!(o.sun && o !== active) && o !== active && clash(q) && !clash(rect(true))) q = rect(true);
-  o.lab.style.top = (q[1] - o.y) + "px";
-  if (!o.sun || o === active) { q.o = o; taken.push(q); }
+  const gap = r + (o.sun ? 12 : 7) + (o.sun ? 0 : o.hover * (Math.max(9, o.r * 1.28) * 0.95 + 18));
+  const place1 = side => {
+    if (side === "below" || side === "above") {
+      /* centred under or over the world, nudged to stay on screen */
+      const half = o.lw / 2 + 10, shift = Math.max(half - o.x, 0) - Math.max(o.x + half - W, 0);
+      const x0 = o.x + shift - o.lw / 2, y0 = side === "above" ? o.y - gap - o.lh : o.y + gap;
+      return { q: [x0, y0, x0 + o.lw, y0 + o.lh], tf: `translateX(calc(-50% + ${shift.toFixed(1)}px))`, top: y0 - o.y };
+    }
+    const hg = r + 8, x0 = side === "right" ? o.x + hg : o.x - hg - o.lw, y0 = o.y - o.lh / 2;
+    return { q: [x0, y0, x0 + o.lw, y0 + o.lh],
+             tf: side === "right" ? `translateX(${hg.toFixed(1)}px)` : `translateX(calc(-100% - ${hg.toFixed(1)}px))`,
+             top: y0 - o.y };
+  };
+  const cost = q => {
+    let c = 0;
+    for (const k of taken) if (k.o !== o) c += overlap(q, k) * (k.soft ? 0.6 : 1);
+    /* off screen, or under the top and bottom bars */
+    c += Math.max(0, -q[0]) * o.lh * 4 + Math.max(0, q[2] - W) * o.lh * 4;
+    c += Math.max(0, barH - q[1]) * o.lw * 4 + Math.max(0, q[3] - (H - barH)) * o.lw * 4;
+    return c;
+  };
+  let pick;
+  if (o.sun || o === active) {
+    /* the star and the world being read keep a centred label */
+    const side = o.side === "above" ? "above" : "below";
+    pick = place1(side); o.side = side;
+  } else {
+    const keep = o.side ? place1(o.side) : null;
+    if (keep && cost(keep.q) < 1) pick = keep;
+    else {
+      let best = Infinity;
+      for (const s of SIDES) {
+        const p = place1(s), c = cost(p.q);
+        if (c < best - 1) { best = c; pick = p; o.side = s; }
+      }
+    }
+  }
+  o.lab.style.transform = pick.tf;
+  o.lab.style.top = pick.top.toFixed(1) + "px";
+  o.lab.style.textAlign = o === active ? "" : o.side === "right" ? "left" : o.side === "left" ? "right" : "";
+  if (!o.sun || o === active) {
+    /* second pass: update this label's claim in place, so others see where it ended up */
+    if (again && o.q) o.q.splice(0, 4, ...pick.q);
+    else { const q = pick.q; q.o = o; taken.push(q); o.q = q; }
+  }
   o.el.style.transform = `translate(${o.x.toFixed(1)}px,${o.y.toFixed(1)}px)`;
   o.el.classList.toggle("back", !o.sun && o.depth < -0.25 && o !== active);
 }
@@ -628,8 +700,16 @@ function frame(now) {
   for (const o of worlds) drawTrail(o);
   /* every world's disc is off limits to labels; labels claim space as they are placed */
   taken = worlds.map(o => { const k = [o.x - o.r - 3, o.y - o.r - 3, o.x + o.r + 3, o.y + o.r + 3]; k.o = o; return k; });
+  /* the star's white-hot core and its lens streak wash out any text on them */
+  const sr = sun.r * 2.6, sl = Math.min(W * 0.46, sun.r * 24) * 0.92;
+  const core = [cx - sr, cy - sr, cx + sr, cy + sr], band = [cx - sl, cy - 5, cx + sl, cy + 5];
+  core.o = band.o = headBox.o = sun;
+  if (!cam) taken.push(core, band, headBox);
   const order = worlds.slice().sort((a, b) => a.y - b.y);
   for (const o of order) { o.sun ? drawSun(t, o) : drawBody(t, o); layoutLabel(o); }
+  /* labels placed early never saw the ones placed after them: look again
+     with every label in place, and move any that still clash */
+  for (const o of order) if (!o.sun && o !== active) layoutLabel(o, true);
   if (active) drawReticle(t, active);
   requestAnimationFrame(frame);
 }

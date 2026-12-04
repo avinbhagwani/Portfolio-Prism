@@ -64,15 +64,15 @@ CSS = """
 .kpi-name {font-size:0.9rem; color:#1B2533; font-weight:500; margin-bottom:10px;}
 .kpi-big {font-size:2.3rem; font-weight:600; color:#1B2533; line-height:1.05;
   font-variant-numeric:tabular-nums; letter-spacing:-0.02em;}
-.kpi-big span {font-size:0.9rem; font-weight:400; color:#8A939E; margin-left:6px;
+.kpi-big span {font-size:0.9rem; font-weight:400; color:#66707B; margin-left:6px;
   letter-spacing:0;}
 .kpi-delta {font-size:0.86rem; font-weight:500; margin:6px 0 14px 0;}
 .kpi-delta.pos {color:#1F4E79;} .kpi-delta.neg {color:#B54A3C;}
-.kpi-delta.flat {color:#8A939E;}
+.kpi-delta.flat {color:#66707B;}
 .kpi-meta {display:flex; gap:22px; border-top:1px solid #E3E8EE; padding-top:12px;}
 .kpi-meta b {display:block; font-size:0.98rem; font-weight:600; color:#1B2533;
   font-variant-numeric:tabular-nums;}
-.kpi-meta small {font-size:0.76rem; color:#8A939E;}
+.kpi-meta small {font-size:0.76rem; color:#66707B;}
 
 </style>
 """

@@ -34,33 +34,35 @@ PERIODS = {"3Y": 3, "5Y": 5, "10Y": 10, "Max": None}
 CSS = """
 <style>
 .dd-table {width:100%; border-collapse:collapse; font-size:0.92rem; margin-top:0.4rem;}
-.dd-table th {text-align:left; font-weight:500; color:#8A939E; font-size:0.76rem;
+.dd-table th {text-align:left; font-weight:500; color:#66707B; font-size:0.76rem;
   letter-spacing:0.04em; text-transform:uppercase; padding:8px 10px; border-bottom:1px solid #E6E9ED;}
 .dd-table td {padding:10px 10px; border-bottom:1px solid #F0F2F5; color:#1B2533;
   font-variant-numeric:tabular-nums; vertical-align:middle;}
-.dd-table td.muted {color:#8A939E;}
+.dd-table td.muted {color:#66707B;}
 .dd-depth {display:flex; align-items:center; gap:10px;}
 .dd-depth b {min-width:3.6rem; font-weight:600; color:#B54A3C;}
 .dd-bar {flex:1; height:6px; background:#F3F4F6; border-radius:3px; min-width:44px; max-width:160px; overflow:hidden;}
 .dd-bar i {display:block; height:100%; background:#D9826F; border-radius:3px;}
-.dd-open {display:inline-block; font-size:0.74rem; font-weight:600; color:#9A6B1E;
+.dd-open {display:inline-block; font-size:0.74rem; font-weight:600; color:#8A5F18;
   background:#FBF3E4; padding:2px 8px; border-radius:999px;}
 .dd-dot {display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:8px; vertical-align:0;}
 .dd-legend {display:flex; flex-wrap:wrap; gap:6px 16px; margin:0.5rem 0 0 0; font-size:0.86rem; color:#4A5562;}
 .dd-legend span {display:inline-flex; align-items:center;}
-.dd-tag {font-size:0.7rem; font-weight:600; color:#8A939E; letter-spacing:0.04em; margin-left:6px;}
+.dd-tag {font-size:0.7rem; font-weight:600; color:#66707B; letter-spacing:0.04em; margin-left:6px;}
 .dd-head {display:flex; justify-content:space-between; align-items:baseline; margin:0 0 0.2rem 0;}
-.dd-head b {font-size:0.95rem; font-weight:600; color:#1B2533;}
-.dd-head span {font-size:0.82rem; color:#8A939E;}
-.dd-hint {font-size:0.8rem; color:#8A939E; margin:0.1rem 0 0 0;}
+/* "Compare" reads as a control label, so it takes the house label style */
+.dd-head b {font-family:'IBM Plex Mono', ui-monospace, monospace; font-size:0.7rem; font-weight:500;
+  letter-spacing:0.08em; text-transform:uppercase; color:#525C68;}
+.dd-head span {font-family:'IBM Plex Mono', ui-monospace, monospace; font-size:0.7rem; color:#66707B;}
+.dd-hint {font-size:0.8rem; color:#66707B; margin:0.1rem 0 0 0;}
 /* chosen series as chips, each with its chart colour */
 .st-key-dd_chips button {border-radius:999px !important; border:1px solid #E1E5EA !important; background:#fff !important;
   padding:0.2rem 0.55rem 0.2rem 0.7rem !important; min-height:0 !important; box-shadow:none !important;}
 .st-key-dd_chips button:hover {border-color:#B54A3C !important; background:#FFF7F6 !important;}
 .st-key-dd_chips button p {font-size:0.86rem !important; font-weight:500 !important; color:#1B2533 !important;}
 .st-key-dd_chips button p::before {content:""; display:inline-block; width:9px; height:9px; border-radius:50%;
-  margin-right:7px; vertical-align:0; background:var(--dot, #8A939E);}
-.st-key-dd_chips [data-testid="stIconMaterial"] {color:#9AA3AE !important; font-size:16px !important;}
+  margin-right:7px; vertical-align:0; background:var(--dot, #66707B);}
+.st-key-dd_chips [data-testid="stIconMaterial"] {color:#66707B !important; font-size:16px !important;}
 .st-key-dd_quick button {border-radius:999px !important; border:1px dashed #C9D2DC !important; background:transparent !important;
   padding:0.15rem 0.6rem !important; min-height:0 !important;}
 .st-key-dd_quick button p {font-size:0.8rem !important; color:#4A5562 !important;}

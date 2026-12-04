@@ -9,7 +9,7 @@
 @font-face { font-family: Inter; src: url("/app/static/fonts/Inter-SemiBold.woff2") format("woff2"); font-weight: 600; }
 @font-face { font-family: Inter; src: url("/app/static/fonts/Inter-Bold.woff2") format("woff2"); font-weight: 700; }
 :root {
-  --ink:#17212D; --ink2:#3A4552; --muted:#66707C; --faint:#98A1AC; --line:#E6EAEF; --mist:#F4F6F9;
+  --ink:#17212D; --ink2:#3A4552; --muted:#66707C; --faint:#66707B; --line:#E6EAEF; --mist:#F4F6F9;
   --navy:#1F4E79; --navy2:#173E61; --navy-soft:#E8F0F8; --rust:#B54A3C; --rust-soft:#FBEDEA;
   --gold:#C9A25A; --gold-soft:#F7EEDD; --ease:cubic-bezier(.2,.8,.2,1);
 }
@@ -202,9 +202,9 @@ input[type=range]::-moz-range-thumb { width:20px; height:20px; border-radius:50%
 .panel.real img { width:100%; display:block; border-radius:6px; }
 .facards { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
 .facard { background:var(--mist); border-radius:14px; padding:14px 16px 15px 16px; transition:box-shadow .3s, opacity .3s; }
-.facard small { display:block; font-size:12px; color:#8A939E; font-weight:500; margin-bottom:5px; }
+.facard small { display:block; font-size:12px; color:#66707B; font-weight:500; margin-bottom:5px; }
 .facard b { font-size:26px; font-weight:600; color:#1B2533; letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
-.facard span { display:block; font-size:12px; color:#6B7480; margin-top:3px; line-height:1.35; }
+.facard span { display:block; font-size:12px; color:#5F6975; margin-top:3px; line-height:1.35; }
 .facard span.good { color:#2E7D4F; } .facard span.bad { color:#B54A3C; }
 .facards.hl .facard { opacity:.45; } .facards.hl .facard.on { opacity:1; box-shadow:0 0 0 2px var(--gold); }
 .regt { width:100%; border-collapse:collapse; font-size:12.5px; }

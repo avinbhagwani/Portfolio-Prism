@@ -114,7 +114,7 @@ section[data-testid="stSidebar"] > div {padding-top:0.4rem; background:transpare
 [data-testid="stSidebar"] [data-testid="stPageLink"] a::before {
   grid-column:3; grid-row:1 / span 2;
   font-family:'IBM Plex Mono', ui-monospace, monospace; font-size:0.64rem;
-  letter-spacing:0.06em; color:#44596F; transition:color 0.18s ease;}
+  letter-spacing:0.06em; color:#6C8299; transition:color 0.18s ease;}
 [data-testid="stSidebar"] [data-testid="stPageLink"] a:focus-visible {
   outline:2px solid #D9B36A; outline-offset:2px;}
 [data-testid="stSidebar"] [data-testid="stPageLink"] a[aria-disabled="true"],
