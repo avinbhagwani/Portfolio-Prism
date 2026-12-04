@@ -15,4 +15,7 @@ RUN python -m compileall -q /app
 
 EXPOSE 8080
 
-CMD ["sh", "-c", "streamlit run app.py --server.port=$PORT --server.address=0.0.0.0 --server.headless=true --server.enableCORS=false --server.enableXsrfProtection=false --server.fileWatcherType=none --browser.gatherUsageStats=false"]
+# The custom site (web/): a FastAPI API over core/ plus the static pages.
+# The Streamlit app (app.py) is still in the image; to go back to it, run
+#   streamlit run app.py --server.port=$PORT --server.address=0.0.0.0 --server.headless=true
+CMD ["sh", "-c", "uvicorn web.server:app --host 0.0.0.0 --port ${PORT:-8080} --proxy-headers --forwarded-allow-ips='*'"]

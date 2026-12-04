@@ -29,6 +29,14 @@ PERIODS = {"1": 1, "3": 3, "5": 5, "10": 10, "max": None}
 app = FastAPI(title="PRISM", docs_url=None, redoc_url=None)
 
 
+@app.on_event("startup")
+def _start_index_refresh():
+    """Same as app.py: serve the bundled CSV at once, and swap in fresh
+    BigQuery index data from a background thread when it arrives."""
+    from core.index_data import start_background_refresh
+    start_background_refresh()
+
+
 def _num(x, digits=2):
     """JSON-safe float (NaN/inf become null)."""
     if x is None:
@@ -189,6 +197,10 @@ def makeup(name: str):
     """What an index is made of: its six-factor exposures over its whole
     history (Newey-West p-values), and how much the factors explain."""
     _check([name])
+    from core.index_data import data_source
+    if _makeup_cache.get("_source") != data_source():     # fresh index data: refit
+        _makeup_cache.clear()
+        _makeup_cache["_source"] = data_source()
     if name in _makeup_cache:
         return _makeup_cache[name]
     from core.analysis import fit
@@ -554,6 +566,24 @@ def play_handle(kind: str = "index", key: str = "NIFTY SMALLCAP 250"):
 def handle_presets():
     from core.handle_game import PRESETS
     return {"presets": PRESETS}
+
+
+# old Streamlit page addresses keep working
+OLD_PAGES = {
+    "factor-analysis": "/factor/", "fbi-intelligence": "/compare/", "drawdown-analysis": "/drawdowns/",
+    "efficient-frontier": "/frontier/", "can-you-handle-it": "/handle-it/", "try-to-time": "/try-to-time/",
+    "writing": "https://avinb.substack.com", "home": "/",
+}
+
+
+def _redirect(to):
+    from fastapi.responses import RedirectResponse
+    return lambda: RedirectResponse(to, status_code=301)
+
+
+for _old, _to in OLD_PAGES.items():
+    if _old != "try-to-time":          # /try-to-time is served by the static site itself
+        app.add_api_route(f"/{_old}", _redirect(_to), methods=["GET"], include_in_schema=False)
 
 
 # the site itself: /, /compare, and its assets
