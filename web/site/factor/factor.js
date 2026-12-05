@@ -138,60 +138,71 @@ function render() {
   drawPulls(); drawTime();
 }
 
-/* ---------- the pulls ---------- */
-function niceTicks(lo, hi, px) {
-  const step = [0.1, 0.2, 0.25, 0.5, 1, 2, 5, 10].find(s => s / (hi - lo) * px >= 60) || 10;
+/* ---------- the exposures: vertical columns, alpha first ---------- */
+function niceTicks(lo, hi, px, min = 46) {
+  const step = [0.1, 0.2, 0.25, 0.5, 1, 2, 2.5, 5, 10, 20].find(s => s / (hi - lo) * px >= min) || 20;
   const out = [];
-  for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) out.push(+v.toFixed(4));
+  for (let v = Math.ceil(lo / step - 1e-9) * step; v <= hi + 1e-9; v += step) out.push(+v.toFixed(4));
   return out;
 }
-/* one bar from zero to the estimate; a faded bar could be noise.
-   The thin line with end caps is the 95% range. */
-function track(svg, lo, hi, t, color, ticks) {
-  const W = svg.clientWidth || svg.parentNode.clientWidth, H = 34, x = v => (v - lo) / (hi - lo) * W;
-  const a = Math.max(lo, t.beta - 1.96 * t.se), b = Math.min(hi, t.beta + 1.96 * t.se), s = sig(t);
-  const v = Math.max(lo, Math.min(hi, t.beta)), x0 = x(0), x1 = x(v);
-  svg.replaceChildren(
-    ...ticks.map(tv => S("line", { class: "grid", x1: x(tv), x2: x(tv), y1: 0, y2: H })),
-    S("rect", { x: Math.min(x0, x1), y: 5, width: Math.max(1.5, Math.abs(x1 - x0)), height: H - 10, rx: 2,
-      fill: color, "fill-opacity": s ? 1 : .28, stroke: s ? "none" : color, "stroke-opacity": .7 }),
-    S("line", { class: "zero", x1: x0, x2: x0, y1: 0, y2: H }),
-    S("path", { class: "ci", d: `M${x(a)} ${H / 2}H${x(b)}M${x(a)} ${H / 2 - 5}v10M${x(b)} ${H / 2 - 5}v10` }));
+const stars = p => p < 0.01 ? "***" : p < 0.05 ? "**" : p < 0.1 ? "*" : "";
+const SHORT = { MKT_RF: "Mkt", SMB: "Size", HML: "Val", RMW: "Prof", CMA: "Inv", WML: "Mom" };
+
+/* one panel of columns on its own scale: bars from zero, the estimate and
+   its stars above (or below) each, and the 95% range as a whisker */
+/* how far a panel reaches above and below zero, with room for labels */
+function reach(items) {
+  const ext = items.flatMap(c => [c.t.beta - 1.96 * c.t.se, c.t.beta + 1.96 * c.t.se, c.t.beta]);
+  const pad = (Math.max(...ext, 0) - Math.min(...ext, 0) || 1) * 0.2;
+  return { up: Math.max(0, ...ext) + pad, down: Math.min(0, ...ext) < 0 ? -Math.min(0, ...ext) + pad : 0 };
 }
+function columns(svg, items, x0, x1, H, top, bottom, unit, narrow, share) {
+  /* share: the part of the height below zero, the same for both panels so their zero lines meet */
+  const r = reach(items), up = Math.max(r.up, r.down * (1 - share) / Math.max(share, 1e-6));
+  const down = share > 0 ? Math.max(r.down, up * share / (1 - share)) : 0;
+  const lo = -down, hi = up;
+  const y = v => top + (1 - (v - lo) / (hi - lo)) * (H - top - bottom);
+  const band = (x1 - x0) / items.length, bw = Math.min(56, band * (narrow ? 0.62 : 0.5));
+  const out = [];
+  for (const v of niceTicks(lo, hi, H - top - bottom, 40))
+    out.push(S("line", { class: "grid", x1: x0, x2: x1, y1: y(v), y2: y(v) }),
+      T({ class: "tick", x: x0 - 8, y: y(v) + 4, "text-anchor": "end" }, `${num(v, Math.abs(v) < 1 && !Number.isInteger(v) ? 1 : 0, false)}${unit}`));
+  out.push(S("line", { class: "zero", x1: x0, x2: x1, y1: y(0), y2: y(0) }));
+  items.forEach((c, i) => {
+    const cx = x0 + band * (i + 0.5), t = c.t, s = sig(t), up = t.beta >= 0;
+    const a = t.beta - 1.96 * t.se, b = t.beta + 1.96 * t.se;
+    out.push(S("rect", { x: cx - bw / 2, y: Math.min(y(0), y(t.beta)), width: bw, height: Math.max(1.5, Math.abs(y(t.beta) - y(0))),
+      fill: c.color, "fill-opacity": s ? 1 : .26, stroke: s ? "none" : c.color, "stroke-opacity": .75, rx: 2 }));
+    out.push(S("path", { class: "ci", d: `M${cx} ${y(a)}V${y(b)}M${cx - 7} ${y(a)}h14M${cx - 7} ${y(b)}h14` }));
+    const edge = up ? y(Math.max(b, t.beta)) - 10 : y(Math.min(a, t.beta)) + 18;
+    out.push(T({ class: "val" + (s ? "" : " weak"), x: cx, y: edge, "text-anchor": "middle" },
+      `${num(t.beta, unit ? 1 : 2)}${unit}${!narrow && stars(t.p) ? " " + stars(t.p) : ""}`));
+    const second = narrow ? stars(t.p) : evidence(t.p);
+    if (second) out.push(T({ class: narrow ? "val" : "ev", x: cx, y: up ? edge - (narrow ? 13 : 17) : edge + (narrow ? 13 : 16), "text-anchor": "middle" }, second));
+    out.push(T({ class: "name", x: cx, y: H - 10, "text-anchor": "middle" }, c.label));
+  });
+  return out;
+}
+
 function drawPulls() {
   const d = data, box = $("pulls");
-  const all = ROWS.map(k => d.factors[k]);
-  let lo = Math.min(-0.4, ...all.map(t => t.beta - 1.96 * t.se)), hi = Math.max(1.1, ...all.map(t => t.beta + 1.96 * t.se));
-  lo = Math.floor(lo * 5) / 5; hi = Math.ceil(hi * 5) / 5;
-  const rows = ROWS.map(k => {
-    const f = BY[k], t = d.factors[k];
-    const what = k === "MKT_RF" ? `Moves about ${Math.round(t.beta * 100)}% as much as the market`
-      : sig(t) ? `Leans toward ${t.beta > 0 ? f.pos : f.neg}` : "No reliable lean either way";
-    const svg = S("svg", { "aria-hidden": "true" });
-    const row = el("div", { class: "pull" + (sig(t) ? "" : " weak") },
-      el("div", { class: "pull-name" }, f.name, el("small", { text: what })), svg,
-      el("div", { class: "pull-val" }, num(t.beta), el("small", { text: evidence(t.p) })));
-    return { row, svg, t, color: f.hue };
-  });
-  const scaleSvg = S("svg", { "aria-hidden": "true" });
-  const scale = el("div", { class: "scale-row" }, el("span"), scaleSvg, el("span"));
-  /* alpha has its own scale: % a year */
-  const a = d.alpha, am = Math.max(4, Math.ceil(Math.max(Math.abs(a.beta - 1.96 * a.se), Math.abs(a.beta + 1.96 * a.se)) / 2) * 2);
-  const aSvg = S("svg", { "aria-hidden": "true" });
-  const aRow = el("div", { class: "pull alpha" + (sig(a) ? "" : " weak") },
-    el("div", { class: "pull-name" }, "Alpha", el("small", { text: "Return a year the factors don't explain" })), aSvg,
-    el("div", { class: "pull-val" }, `${num(a.beta, 1)}%`, el("small", { text: evidence(a.p) })));
-  const aScaleSvg = S("svg", { "aria-hidden": "true" });
-  const aScale = el("div", { class: "scale-row" }, el("span"), aScaleSvg, el("span"));
-  box.replaceChildren(...rows.map(r => r.row), scale, aRow, aScale);
+  const svg = S("svg", { role: "img", class: "cols" });
+  svg.setAttribute("aria-label", "Exposures: " + [`alpha ${num(d.alpha.beta, 1)}% a year, ${evidence(d.alpha.p)}`,
+    ...ROWS.map(k => `${BY[k].name} ${num(d.factors[k].beta)}, ${evidence(d.factors[k].p)}`)].join("; "));
+  box.replaceChildren(svg,
+    el("p", { class: "note legend", text: "*** strong evidence (p < 0.01), ** some evidence (p < 0.05), * weak (p < 0.1). Faded columns could be noise. Alpha is in % a year, on its own scale." }));
   const paint = () => {
-    const W = scaleSvg.clientWidth, ticks = niceTicks(lo, hi, W), aTicks = niceTicks(-am, am, W);
-    rows.forEach(r => track(r.svg, lo, hi, r.t, r.color, ticks));
-    track(aSvg, -am, am, a, ALPHA_HUE, aTicks);
-    for (const [svg, l, h, unit] of [[scaleSvg, lo, hi, ""], [aScaleSvg, -am, am, "%"]]) {
-      svg.replaceChildren(...niceTicks(l, h, W).map(v =>
-        T({ x: (v - l) / (h - l) * W, y: 15, "text-anchor": "middle" }, `${num(v, Number.isInteger(v) ? 0 : 1, false)}${unit}`)));
-    }
+    const W = svg.clientWidth || box.clientWidth, narrow = W < 640, H = narrow ? 340 : 420;
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.style.height = `${H}px`; svg.classList.toggle("narrow", narrow);
+    const left = narrow ? 34 : 44, gap = narrow ? 18 : 64, top = narrow ? 40 : 34, bottom = 34;
+    const aW = narrow ? (W - left - gap - 12) / 7 : Math.max(90, (W - left - gap) / 7);
+    const aItems = [{ t: d.alpha, color: ALPHA_HUE, label: "Alpha" }];
+    const fItems = ROWS.map(k => ({ t: d.factors[k], color: BY[k].hue, label: narrow ? SHORT[k] : BY[k].name }));
+    const share = Math.min(0.9, Math.max(...[aItems, fItems].map(reach).map(r => r.down / (r.up + r.down))));
+    svg.replaceChildren(
+      ...columns(svg, aItems, left, left + aW, H, top, bottom, "%", narrow, share),
+      S("line", { class: "divider", x1: left + aW + gap / 2 + 6, x2: left + aW + gap / 2 + 6, y1: 8, y2: H - 4 }),
+      ...columns(svg, fItems, left + aW + gap + 12, W, H, top, bottom, "", narrow, share));
   };
   paint(); drawPulls.paint = paint;
 }
