@@ -53,8 +53,8 @@
 
 .finding.small { font-size: clamp(1.2rem, 1.9vw, 1.55rem); margin-top: 18px; max-width: 46ch; }
 .plot#track { height: 190px; cursor: pointer; }
-.plot .bar-up { fill: #5FE0B0; }
-.plot .bar-down { fill: #FF7A86; }
+.plot .bar-up { fill: var(--up); }
+.plot .bar-down { fill: var(--down); }
 .plot .bar-now { stroke: var(--star); stroke-width: 1.5; fill: none; }
 
 @media (max-width: 760px) {

@@ -7,7 +7,7 @@
   display: inline-block; background: var(--star); color: var(--night); font-weight: 600;
   text-decoration: none; padding: 9px 20px; border-radius: 999px;
 }
-.btn:hover { background: #fff; }
+.btn:hover { background: var(--hi); }
 .quiet { color: var(--star); text-decoration-color: var(--rule); text-underline-offset: 5px; }
 .quiet:hover { text-decoration-color: var(--star); }
 
@@ -104,7 +104,7 @@ time { white-space: nowrap; }
 .article .image-link-expand, .article [class*="subscribe"] { display: none !important; }
 .article.fade::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: min(60%, 240px); pointer-events: none;
-  background: linear-gradient(180deg, rgb(11 16 64 / 0) 0%, rgb(11 16 64 / .8) 50%, var(--night) 92%);
+  background: linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--night) 80%, transparent) 50%, var(--night) 92%);
 }
 
 .continue { max-width: 42rem; border-top: 1px solid var(--star); padding-top: 22px; margin-top: 12px; }

@@ -14,12 +14,42 @@
   --a: #7FB2FF;            /* series A, from the blue end */
   --b: #FFB35C;            /* series B, from the red end */
   --bench: #C9CDF2;        /* the reference line */
+  --hover: #18206A;        /* a picked row or option */
+  --hover-soft: #121A5C;
+  --shadow: #02041a;
+  --hi: #fff;              /* text that brightens on hover */
+  --select: #3A4396;
+  --up: #5FE0B0; --down: #FF7A86;
+  --glow: rgba(201,205,242,.45);
 
   --serif: "Cormorant Garamond", "Cormorant", Garamond, "Times New Roman", serif;
   --sans: "IBM Plex Sans Condensed", "Arial Narrow", "Roboto Condensed", system-ui, sans-serif;
 
   --measure: 68ch;
+  color-scheme: dark;
   --gutter: clamp(20px, 5vw, 72px);
+}
+
+/* Daylight: the same ultramarine ink on a cool, pale sky. Text and data
+   colours are darkened so they keep at least 4.5:1 on the light ground. */
+:root[data-theme="light"] {
+  --night: #F5F6FC;
+  --night-deep: #E8EBF8;
+  --star: #10153F;
+  --dim: #4B5385;          /* 7:1 on --night */
+  --rule: #D3D8EC;
+  --focus: #B25E00;
+  --a: #1F5BD6;
+  --b: #B35A00;
+  --bench: #5B6294;
+  --hover: #E1E6F7;
+  --hover-soft: #ECEFFA;
+  --shadow: rgba(20,26,80,.16);
+  --hi: #000;
+  --select: #C9D2F5;
+  --up: #0E8A62; --down: #C8283A;
+  --glow: rgba(60,70,150,.22);
+  color-scheme: light;
 }
 
 * { box-sizing: border-box; }
@@ -30,7 +60,7 @@ body {
 }
 a { color: inherit; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
-::selection { background: #3A4396; }
+::selection { background: var(--select); }
 
 .wrap { padding: 0 var(--gutter); max-width: 1320px; margin: 0 auto; }
 
@@ -48,6 +78,13 @@ a { color: inherit; }
 .mast nav a { color: var(--dim); text-decoration: none; padding: 4px 0; }
 .mast nav a:hover, .mast nav a[aria-current="page"] { color: var(--star); }
 .mast nav a[aria-current="page"] { box-shadow: inset 0 -1px 0 var(--star); }
+.mast nav { align-items: center; }
+.mast .theme {
+  display: inline-grid; place-items: center; width: 34px; height: 34px; margin: -6px -6px -6px 0;
+  background: none; border: 0; border-radius: 999px; color: var(--dim); cursor: pointer; padding: 0;
+}
+.mast .theme:hover { color: var(--star); background: var(--hover-soft); }
+.mast .theme svg { width: 19px; height: 19px; }
 
 /* ---------- type ---------- */
 .display {

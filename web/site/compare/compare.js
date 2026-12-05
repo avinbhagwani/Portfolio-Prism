@@ -1,4 +1,4 @@
-import { api, pct, lakh, month, el } from "/prism.js";
+import { api, pct, lakh, month, el, tone, onTheme } from "/prism.js";
 
 const $ = id => document.getElementById(id);
 const sel = { a: $("a"), b: $("b"), bench: $("bench"), period: $("period") };
@@ -166,19 +166,19 @@ function draw() {
   for (const s of order) {
     const dpath = s.growth.map((v, i) => v == null ? null : `${x(i).toFixed(1)},${y(v).toFixed(1)}`)
       .filter(Boolean).map((p, k) => (k ? "L" : "M") + p).join("");
-    svg.append(svgEl("path", { class: "series" + (s.role === "bench" ? " bench" : ""), d: dpath, stroke: RAW[s.color] }));
+    svg.append(svgEl("path", { class: "series" + (s.role === "bench" ? " bench" : ""), d: dpath, stroke: tone(RAW[s.color]) }));
   }
   /* labels at the right end, nudged apart so they never collide */
   const ends = S.map(s => ({ s, v: s.growth[n - 1], ty: y(s.growth[n - 1]) })).sort((p, q) => p.ty - q.ty);
   for (let k = 1; k < ends.length; k++) ends[k].ty = Math.max(ends[k].ty, ends[k - 1].ty + 19);
   for (const e of ends) {
-    const t = svgEl("text", { class: "end", x: W - pad.r + 10, y: e.ty + 5, fill: RAW[e.s.color] });
+    const t = svgEl("text", { class: "end", x: W - pad.r + 10, y: e.ty + 5, fill: tone(RAW[e.s.color]) });
     t.textContent = narrow ? `₹${(e.v / 1e5).toFixed(1)}L` : `${e.s.display}  ₹${(e.v / 1e5).toFixed(1)}L`;
     svg.append(t);
   }
   const cursor = svgEl("g", { id: "cursor", visibility: "hidden" });
   cursor.append(svgEl("line", { class: "cursor", y1: pad.t, y2: H - pad.b }));
-  S.forEach(s => cursor.append(svgEl("circle", { r: 4, fill: RAW[s.color], "data-n": s.name })));
+  S.forEach(s => cursor.append(svgEl("circle", { r: 4, fill: tone(RAW[s.color]), "data-n": s.name })));
   svg.append(cursor);
   chart.replaceChildren(svg);
   chart.setAttribute("aria-label",
@@ -220,5 +220,6 @@ chart.addEventListener("keydown", e => {
   hover(Math.max(0, Math.min(geo.n - 1, (hoverI < 0 ? geo.n - 1 : hoverI) + step)));
 });
 new ResizeObserver(() => draw()).observe(chart);
+onTheme(() => draw());
 
 init().catch(e => { $("finding").textContent = `Prism couldn't load the list of indices: ${e.message}. Reload the page to try again.`; });

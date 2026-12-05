@@ -1,4 +1,4 @@
-import { api, pct, el, month } from "/prism.js";
+import { api, pct, el, month, tone, onTheme } from "/prism.js";
 
 /* The six factors in "wavelength" order, each with its own place and
    colour on the spectrum, and what a positive or negative pull means. */
@@ -196,8 +196,8 @@ function drawPulls() {
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.style.height = `${H}px`; svg.classList.toggle("narrow", narrow);
     const left = narrow ? 34 : 44, gap = narrow ? 18 : 64, top = narrow ? 40 : 34, bottom = 34;
     const aW = narrow ? (W - left - gap - 12) / 7 : Math.max(90, (W - left - gap) / 7);
-    const aItems = [{ t: d.alpha, color: ALPHA_HUE, label: "Alpha" }];
-    const fItems = ROWS.map(k => ({ t: d.factors[k], color: BY[k].hue, label: narrow ? SHORT[k] : BY[k].name }));
+    const aItems = [{ t: d.alpha, color: tone(ALPHA_HUE), label: "Alpha" }];
+    const fItems = ROWS.map(k => ({ t: d.factors[k], color: tone(BY[k].hue), label: narrow ? SHORT[k] : BY[k].name }));
     const share = Math.min(0.9, Math.max(...[aItems, fItems].map(reach).map(r => r.down / (r.up + r.down))));
     svg.replaceChildren(
       ...columns(svg, aItems, left, left + aW, H, top, bottom, "%", narrow, share),
@@ -236,7 +236,7 @@ function paintTime() {
   for (const p of $("time").children) {
     const k = p.dataset.k, s = r.series[k], svg = p.querySelector("svg");
     const W = svg.clientWidth, H = 120, pt = 6, pb = 18;
-    const color = k === "Alpha" ? ALPHA_HUE : BY[k].hue;
+    const color = tone(k === "Alpha" ? ALPHA_HUE : BY[k].hue);
     const b = s.beta, lo0 = Math.min(...b), hi0 = Math.max(...b), span = Math.max(hi0 - lo0, k === "Alpha" ? 2 : 0.1);
     const lo = Math.min(0, lo0 - span * 0.35), hi = Math.max(0, hi0 + span * 0.35);
     const x = i => i / (n - 1) * W, y = v => pt + (1 - (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo)) * (H - pt - pb);
@@ -290,4 +290,5 @@ else {
   $("search-note").textContent = "An example to start with. Type any fund's name to split it instead.";
 }
 run();
+onTheme(() => { if (data) { drawPulls.paint?.(); paintTime(); } });
 api("/api/indices").then(d => { $("asof").textContent = `Index data to ${month(d.asOf)}, from NSE.`; }).catch(() => {});

@@ -38,7 +38,7 @@
 
 /* the reference: the Nifty 500, brighter, taller label */
 .line.ref { --c: var(--bench); width: 2px; opacity: 1; z-index: 2;
-  box-shadow: 0 0 14px 2px rgba(201,205,242,.45); }
+  box-shadow: 0 0 14px 2px var(--glow); }
 .line.ref::after {
   content: attr(data-label); position: absolute; top: 12px; left: 9px; white-space: nowrap;
   font-size: 0.95rem; color: var(--star); font-weight: 500;

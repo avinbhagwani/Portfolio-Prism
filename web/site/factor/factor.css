@@ -13,11 +13,11 @@
   position: absolute; z-index: 5; top: calc(100% + 8px); left: 0; width: min(36rem, 88vw);
   max-height: 22rem; overflow-y: auto; margin: 0; padding: 6px 0; list-style: none;
   background: var(--night-deep); border: 1px solid var(--rule); border-radius: 6px;
-  font-size: 1rem; line-height: 1.35; box-shadow: 0 18px 40px #02041a;
+  font-size: 1rem; line-height: 1.35; box-shadow: 0 18px 40px var(--shadow);
 }
 #fund-list li { padding: 9px 16px; cursor: pointer; color: var(--star); }
 #fund-list li small { display: block; color: var(--dim); font-size: 0.88rem; }
-#fund-list li[aria-selected="true"], #fund-list li:hover { background: #18206A; }
+#fund-list li[aria-selected="true"], #fund-list li:hover { background: var(--hover); }
 #fund-list li.empty { color: var(--dim); cursor: default; background: none; }
 #search-note { min-height: 1.5em; margin: 10px 0 0; }
 

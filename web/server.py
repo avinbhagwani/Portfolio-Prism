@@ -515,15 +515,18 @@ _RESIZE = """<script>
 </script>"""
 
 
-def _night(html):
+def _night(html, light=False):
+    """Dress a game for the site: night colours (or its own light ones),
+    the site's font, and the height reporter."""
     import re
-    for a, b in _NIGHT:
+    for a, b in ([] if light else _NIGHT):
         html = html.replace(a, b)
     # white shapes in the drawings become card-coloured (white text stays)
-    html = re.sub(r'(<(?:rect|circle|path|ellipse|polygon)\b[^>]*?)fill="#fff(?:fff)?"', r'\1fill="#141C66"', html, flags=re.I)
-    html = re.sub(r"#[0-9A-Fa-f]{6}\b", lambda m: _HEX.get(m.group(0).upper(), m.group(0)), html)
-    html = re.sub(r"rgba\(20,\s*30,\s*50,\s*\.(\d+)\)", lambda m: f"rgba(2,4,26,.{int(m.group(1)) * 4 if int(m.group(1)) < 25 else 99})", html)
-    html = re.sub(r"rgba\(27,\s*37,\s*51,", "rgba(2,4,26,", html)
+    if not light:
+        html = re.sub(r'(<(?:rect|circle|path|ellipse|polygon)\b[^>]*?)fill="#fff(?:fff)?"', r'\1fill="#141C66"', html, flags=re.I)
+        html = re.sub(r"#[0-9A-Fa-f]{6}\b", lambda m: _HEX.get(m.group(0).upper(), m.group(0)), html)
+        html = re.sub(r"rgba\(20,\s*30,\s*50,\s*\.(\d+)\)", lambda m: f"rgba(2,4,26,.{int(m.group(1)) * 4 if int(m.group(1)) < 25 else 99})", html)
+        html = re.sub(r"rgba\(27,\s*37,\s*51,", "rgba(2,4,26,", html)
     # single quotes: some of these sit inside JavaScript strings (canvas fonts)
     html = html.replace("Inter, system-ui", "'IBM Plex Sans Condensed', system-ui").replace('font-family="Inter, sans-serif"',
                                                                                          'font-family="IBM Plex Sans Condensed, sans-serif"')
@@ -531,20 +534,20 @@ def _night(html):
     return html.replace("</body>", _RESIZE + "</body>")
 
 
-def _game(name, data):
+def _game(name, data, theme="dark"):
     from fastapi.responses import HTMLResponse
     html = (STATIC / name).read_text(encoding="utf-8").replace("__DATA__", data)
-    return HTMLResponse(_night(html))
+    return HTMLResponse(_night(html, light=theme == "light"))
 
 
 @app.get("/play/try-to-time")
-def play_time():
+def play_time(theme: str = "dark"):
     from core.time_game import game_payload
-    return _game("try-to-time.html", game_payload())
+    return _game("try-to-time.html", game_payload(), theme)
 
 
 @app.get("/play/handle-it")
-def play_handle(kind: str = "index", key: str = "NIFTY SMALLCAP 250"):
+def play_handle(kind: str = "index", key: str = "NIFTY SMALLCAP 250", theme: str = "dark"):
     from core.handle_game import payload
     if kind == "index":
         _check([key])
@@ -559,7 +562,7 @@ def play_handle(kind: str = "index", key: str = "NIFTY SMALLCAP 250"):
         raise HTTPException(502, "Couldn't download this fund's NAV history just now. Try again in a minute.")
     if data is None:
         raise HTTPException(422, "Not enough history for this one. Pick something with a few years of data.")
-    return _game("handle-it.html", data)
+    return _game("handle-it.html", data, theme)
 
 
 @app.get("/api/handle-presets")

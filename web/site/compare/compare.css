@@ -19,7 +19,7 @@
   border-right: 2px solid var(--dim); border-bottom: 2px solid var(--dim);
   transform: translateY(-75%) rotate(45deg); pointer-events: none;
 }
-.pick select:hover { color: #fff; }
+.pick select:hover { color: var(--hi); }
 .pick select:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
 .pick select option, .pick select optgroup { background: var(--night); color: var(--star); font-weight: 400; }
 .pick.a { --line: var(--a); }
@@ -68,7 +68,7 @@
 .stats tbody th small { display: block; color: var(--dim); font-weight: 400; font-size: 0.9rem; max-width: 30ch; }
 .stats td { font-size: 1.25rem; font-weight: 500; }
 .stats td small { display: block; color: var(--dim); font-size: 0.88rem; font-weight: 400; margin-top: 2px; }
-.stats td.lead { color: #fff; font-weight: 700; }
+.stats td.lead { color: var(--hi); font-weight: 700; }
 .src { margin-top: 22px; }
 
 @media (max-width: 720px) {

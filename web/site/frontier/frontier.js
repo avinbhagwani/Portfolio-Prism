@@ -1,4 +1,4 @@
-import { api, pct, el, month, lakh, still } from "/prism.js";
+import { api, pct, el, month, lakh, still, tone, onTheme } from "/prism.js";
 
 /* each factor index keeps one colour, the same hue it has on the home page */
 const HUE = {
@@ -15,6 +15,10 @@ const MIX = {
   equal: { name: "Equal mix", color: "#9AA3D9" },
   bench: { name: "Nifty 500", color: "#C9CDF2" },
 };
+/* the night colours above, kept so the light theme can derive its own */
+const HUE0 = { ...HUE }, MIX0 = Object.fromEntries(Object.entries(MIX).map(([k, v]) => [k, v.color]));
+const retone = () => { for (const k in HUE0) HUE[k] = tone(HUE0[k]); for (const k in MIX0) MIX[k].color = tone(MIX0[k]); };
+retone();
 const $ = id => document.getElementById(id);
 const NS = "http://www.w3.org/2000/svg";
 const S = (tag, attrs = {}, ...kids) => {
@@ -27,11 +31,11 @@ const glyph = (k, x, y, s = 1) => {
   const c = MIX[k].color;
   if (k === "best") {
     const p = []; for (let i = 0; i < 10; i++) { const r = (i % 2 ? 4 : 10) * s, a = Math.PI / 5 * i - Math.PI / 2; p.push(`${(x + r * Math.cos(a)).toFixed(1)},${(y + r * Math.sin(a)).toFixed(1)}`); }
-    return S("polygon", { points: p.join(" "), fill: c, stroke: "#0B1040", "stroke-width": 1.5 });
+    return S("polygon", { points: p.join(" "), fill: c, stroke: tone("#0B1040"), "stroke-width": 1.5 });
   }
-  if (k === "low") return S("circle", { cx: x, cy: y, r: 6.5 * s, fill: "#0B1040", stroke: c, "stroke-width": 2.5 });
-  if (k === "equal") return S("rect", { x: x - 5.5 * s, y: y - 5.5 * s, width: 11 * s, height: 11 * s, fill: c, stroke: "#0B1040", "stroke-width": 1.5, transform: `rotate(45 ${x} ${y})` });
-  return S("circle", { cx: x, cy: y, r: 6 * s, fill: "#0B1040", stroke: c, "stroke-width": 2, "stroke-dasharray": "3 2" });
+  if (k === "low") return S("circle", { cx: x, cy: y, r: 6.5 * s, fill: tone("#0B1040"), stroke: c, "stroke-width": 2.5 });
+  if (k === "equal") return S("rect", { x: x - 5.5 * s, y: y - 5.5 * s, width: 11 * s, height: 11 * s, fill: c, stroke: tone("#0B1040"), "stroke-width": 1.5, transform: `rotate(45 ${x} ${y})` });
+  return S("circle", { cx: x, cy: y, r: 6 * s, fill: tone("#0B1040"), stroke: c, "stroke-width": 2, "stroke-dasharray": "3 2" });
 };
 const glyphIcon = k => { const s = S("svg", { viewBox: "-12 -12 24 24", "aria-hidden": "true" }); s.append(glyph(k, 0, 0, 0.9)); return s; };
 
@@ -134,7 +138,7 @@ function drawMap() {
   const svg = S("svg", { viewBox: `0 0 ${W} ${H}`, height: H, "aria-hidden": "true" });
   const fx = d.frontier.map(p => p[0]);
   svg.append(S("defs", {}, S("linearGradient", { id: "fg", gradientUnits: "userSpaceOnUse", x1: x(Math.min(...fx)), x2: x(Math.max(...fx)), y1: 0, y2: 0 },
-    ...["hsl(272 90% 74%)", "hsl(222 92% 72%)", "hsl(165 75% 58%)", "hsl(50 95% 68%)", "hsl(28 95% 66%)", "hsl(355 90% 70%)"].map((c, i) => S("stop", { offset: i / 5, "stop-color": c })))));
+    ...["hsl(272 90% 74%)", "hsl(222 92% 72%)", "hsl(165 75% 58%)", "hsl(50 95% 68%)", "hsl(28 95% 66%)", "hsl(355 90% 70%)"].map((c, i) => S("stop", { offset: i / 5, "stop-color": tone(c) })))));
   const ys_ = (y1 - y0) > 30 ? 10 : 5, xs_ = (x1 - x0) > 20 ? 5 : 2;
   for (let v = Math.ceil(y0 / ys_) * ys_; v <= y1; v += ys_) svg.append(S("line", { class: "grid", x1: pad.l, x2: W - pad.r, y1: y(v), y2: y(v), "stroke-opacity": v === 0 ? 1 : .6 }),
     T({ x: pad.l - 8, y: y(v) + 4, "text-anchor": "end" }, `${v}%`.replace("-", "−")));
@@ -170,8 +174,8 @@ function drawMap() {
   }
   for (const k of ["best", "low", "equal"]) { const [r, v] = mixAt(k); placed.push({ x0: x(r) - 11, x1: x(r) + 11, y0: y(v) - 11, y1: y(v) + 11 }); }
   for (const p of pts) {
-    const c = HUE[p.name] || "#C9CDF2";
-    svg.append(p.benchmark ? S("circle", { cx: x(p.risk), cy: y(p.ret), r: 5.5, fill: "#0B1040", stroke: c, "stroke-width": 2, "stroke-dasharray": "3 2" })
+    const c = HUE[p.name] || tone("#C9CDF2");
+    svg.append(p.benchmark ? S("circle", { cx: x(p.risk), cy: y(p.ret), r: 5.5, fill: tone("#0B1040"), stroke: c, "stroke-width": 2, "stroke-dasharray": "3 2" })
       : S("circle", { cx: x(p.risk), cy: y(p.ret), r: 5, fill: c }));
     placed.push({ x0: x(p.risk) - 6, x1: x(p.risk) + 6, y0: y(p.ret) - 6, y1: y(p.ret) + 6 });
   }
@@ -235,7 +239,7 @@ function drawNext() {
   for (const e of ends) svg.append(T({ class: "end", x: W - pad.r + 8, y: e.y + 4, fill: MIX[e.k].color }, narrow ? lakh(e.v).replace(" lakh", "L") : `${MIX[e.k].name} ${lakh(e.v).replace(" lakh", "L")}`));
   if (nextCursor >= 0 && nextCursor < n) {
     svg.append(S("line", { class: "cursor", x1: x(nextCursor), x2: x(nextCursor), y1: pad.t, y2: H - pad.b }));
-    for (const k of keys) svg.append(S("circle", { cx: x(nextCursor), cy: y(d.next.series[k].growth[nextCursor]), r: 4, fill: MIX[k].color, stroke: "#0B1040", "stroke-width": 2 }));
+    for (const k of keys) svg.append(S("circle", { cx: x(nextCursor), cy: y(d.next.series[k].growth[nextCursor]), r: 4, fill: MIX[k].color, stroke: tone("#0B1040"), "stroke-width": 2 }));
   }
   box.replaceChildren(svg);
   drawNext.geo = { pad, n };
@@ -299,6 +303,7 @@ tr.addEventListener("click", e => { const i = trackIdx(e); if (i >= 0) { st.end 
 
 let lastW = 0;
 new ResizeObserver(() => { const w = result.clientWidth; if (data && w !== lastW) { lastW = w; drawMap(); drawNext(); drawTrack(); } }).observe(result);
+onTheme(() => { retone(); if (data) { drawMap(); drawMixes(); drawNext(); drawTrack(); } });
 
 /* ---------- start ---------- */
 const q = new URLSearchParams(location.search);

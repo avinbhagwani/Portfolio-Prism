@@ -1,4 +1,4 @@
-import { api, pct, spectral, still, el, month } from "/prism.js";
+import { api, pct, spectral, still, el, month, onTheme } from "/prism.js";
 
 const ASKS = [
   { q: "Which factor index has actually paid off?", tool: "Compare indices",
@@ -17,13 +17,13 @@ const ASKS = [
 ];
 
 /* each question underlines in its own colour, read across the spectrum */
-document.getElementById("asks").append(...ASKS.map((a, i) => {
-  const link = el("a", { class: "ask", href: a.href },
-    el("span", { class: "ask-q", text: a.q }),
-    el("span", { class: "ask-what" }, el("b", { text: a.tool }), a.what));
-  link.style.setProperty("--c", spectral(i / (ASKS.length - 1)));
-  return el("li", {}, link);
-}));
+const askLinks = ASKS.map(a => el("a", { class: "ask", href: a.href },
+  el("span", { class: "ask-q", text: a.q }),
+  el("span", { class: "ask-what" }, el("b", { text: a.tool }), a.what)));
+const colourAsks = () => askLinks.forEach((l, i) => l.style.setProperty("--c", spectral(i / (ASKS.length - 1))));
+colourAsks();
+document.getElementById("asks").append(...askLinks.map(l => el("li", {}, l)));
+onTheme(() => { colourAsks(); if (data) render(); });
 
 /* ---------- the spectrum ---------- */
 const lines = document.getElementById("lines"), band = document.getElementById("band");

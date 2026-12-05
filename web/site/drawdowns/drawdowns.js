@@ -1,4 +1,4 @@
-import { api, pct, el, month } from "/prism.js";
+import { api, pct, el, month, tone, onTheme } from "/prism.js";
 import { picker } from "/picker.js";
 
 const COLORS = ["#7FB2FF", "#FFB35C", "#5FE0B0", "#E58BFF", "#FF7A86", "#F2E36B"];
@@ -29,7 +29,7 @@ const result = $("result");
 function drawChips() {
   $("chips").replaceChildren(...picks.map((p, i) => {
     const c = el("span", { class: "chip" }, p.label);
-    c.style.setProperty("--c", COLORS[i]);
+    c.style.setProperty("--c", tone(COLORS[i]));
     if (picks.length > 1) c.append(el("button", { type: "button", "aria-label": `Remove ${p.label}`, text: "✕",
       onclick: () => { picks.splice(i, 1); epSeries = 0; drawChips(); run(); } }));
     return c;
@@ -54,7 +54,7 @@ async function run() {
     const d = await api(`/api/drawdowns?${q}`);
     if (me !== req) return;
     data = d; focusEp = null; cursor = -1;
-    d.series.forEach((s, i) => { s.color = COLORS[i]; if (picks[i]) picks[i].label = s.label; });
+    d.series.forEach((s, i) => { s.color = tone(COLORS[i]); if (picks[i]) picks[i].label = s.label; });
     drawChips(); render();
   } catch (e) {
     if (me === req) { $("finding").textContent = e.message; $("period-note").textContent = ""; }
@@ -125,7 +125,7 @@ function drawChart() {
   });
   if (cursor >= 0) {
     svg.append(S("line", { class: "cursor", x1: x(cursor), x2: x(cursor), y1: pad.t, y2: H - pad.b }));
-    data.series.forEach(s => { const v = s.dd[cursor]; if (v != null) svg.append(S("circle", { cx: x(cursor), cy: y(v), r: 4, fill: s.color, stroke: "#0B1040", "stroke-width": 2 })); });
+    data.series.forEach(s => { const v = s.dd[cursor]; if (v != null) svg.append(S("circle", { cx: x(cursor), cy: y(v), r: 4, fill: s.color, stroke: tone("#0B1040"), "stroke-width": 2 })); });
   }
   box.replaceChildren(svg);
   box.setAttribute("aria-label", "Fall from previous high over time. " + data.series.map(s => `${s.label}: worst ${pct(s.episodes[0]?.depth ?? 0)}`).join("; "));
@@ -210,4 +210,5 @@ picks = fromUrl.length ? fromUrl.map(id => ({ id, label: id.split(":")[1] })) : 
 period = ["3", "5", "10", "max"].includes(q.get("period")) ? q.get("period") : "max";
 $("period").value = period;
 drawChips(); run();
+onTheme(() => { drawChips(); if (data) { data.series.forEach((s, i) => { s.color = tone(COLORS[i]); }); render(); } });
 api("/api/indices").then(d => { $("asof").textContent = `Index data to ${month(d.asOf)}, from NSE.`; }).catch(() => {});
