@@ -568,12 +568,89 @@ def handle_presets():
     return {"presets": PRESETS}
 
 
+# ---------- writing: articles and notes from Substack ----------
+
+# Which tool an article is about, so the reader can offer it
+RELATED = [
+    (("fama", "factor analysis", "factor model"), "/factor/",
+     "Run a factor analysis on any Indian mutual fund"),
+    (("nifty", "factor index", "smart beta", "momentum", "index"), "/compare/",
+     "Compare Nifty factor and strategy indices"),
+    (("drawdown", "crash", "fall"), "/drawdowns/", "See how far indices and funds fell"),
+]
+
+
+def _clean_html(body):
+    """Substack's own article HTML, minus scripts, inline handlers and its
+    subscribe widgets (the page has its own)."""
+    import re
+    body = re.sub(r"<(script|style|iframe|form)\b.*?</\1\s*>", "", body, flags=re.S | re.I)
+    body = re.sub(r"\s+on\w+\s*=\s*(\"[^\"]*\"|'[^']*'|[^\s>]+)", "", body, flags=re.I)
+    body = re.sub(r"href\s*=\s*([\"'])\s*javascript:[^\"']*\1", 'href="#"', body, flags=re.I)
+    return body
+
+
+def _iso(d):
+    return d.isoformat() if d else None
+
+
+@app.get("/api/writing")
+def writing():
+    from core import substack as sb
+    posts, perr = sb.load_posts()
+    notes, nerr = sb.load_notes()
+    return {
+        "substack": sb.tracked(sb.SUBSTACK_URL, "list-open"),
+        "subscribe": sb.tracked(sb.SUBSCRIBE_URL, "list-subscribe"),
+        "notesUrl": sb.tracked(sb.NOTES_URL, "notes-all"),
+        "postsError": perr, "notesError": nerr,
+        "posts": [{"slug": p.slug, "title": p.title, "subtitle": p.subtitle, "date": _iso(p.date),
+                   "minutes": p.read_minutes, "cover": p.cover} for p in posts],
+        "notes": [{"html": sb.note_html(n.body), "date": _iso(n.date), "url": sb.tracked(n.url, "note"),
+                   "image": n.images[0] if n.images else None,
+                   "likes": n.likes, "restacks": n.restacks, "replies": n.replies} for n in notes],
+    }
+
+
+@app.get("/api/writing/post")
+def writing_post(slug: str = Query(..., max_length=200)):
+    from core import substack as sb
+    posts, _ = sb.load_posts()
+    post = next((p for p in posts if p.slug == slug), None)
+    if post is None:
+        raise HTTPException(404, "That article isn't on the Substack any more.")
+    body = post.body_html
+    if not body:
+        try:
+            body = sb.load_body(post.slug)
+        except Exception:
+            body = ""
+    excerpt, remaining = sb.preview(body) if body else ("", post.words)
+    cover_id = post.cover.rsplit("/", 1)[-1][:40] if post.cover else ""
+    text = f"{post.title} {post.subtitle}".lower()
+    related = next(({"href": href, "label": label} for keys, href, label in RELATED
+                    if any(k in text for k in keys)), None)
+    return {
+        "slug": post.slug, "title": post.title, "subtitle": post.subtitle, "date": _iso(post.date),
+        "minutes": post.read_minutes,
+        "cover": post.cover if post.cover and cover_id not in body else None,
+        "html": _clean_html(excerpt),
+        "remainingMinutes": max(1, round(remaining / 230)) if remaining else 0,
+        "url": sb.tracked(post.url, "continue"),
+        "subscribe": sb.tracked(sb.SUBSCRIBE_URL, "reader-subscribe"),
+        "related": related,
+        "more": [{"slug": p.slug, "title": p.title, "date": _iso(p.date), "minutes": p.read_minutes,
+                  "cover": p.cover} for p in posts if p.slug != post.slug][:3],
+    }
+
+
 # old Streamlit page addresses keep working
 OLD_PAGES = {
     "factor-analysis": "/factor/", "fbi-intelligence": "/compare/", "drawdown-analysis": "/drawdowns/",
     "efficient-frontier": "/frontier/", "can-you-handle-it": "/handle-it/", "try-to-time": "/try-to-time/",
-    "writing": "https://avinb.substack.com", "home": "/",
+    "writing": "/writing/", "home": "/",
 }
+SERVED_BY_SITE = {"try-to-time", "writing"}   # the static site redirects these itself, query kept
 
 
 def _redirect(to):
@@ -582,7 +659,7 @@ def _redirect(to):
 
 
 for _old, _to in OLD_PAGES.items():
-    if _old != "try-to-time":          # /try-to-time is served by the static site itself
+    if _old not in SERVED_BY_SITE:
         app.add_api_route(f"/{_old}", _redirect(_to), methods=["GET"], include_in_schema=False)
 
 

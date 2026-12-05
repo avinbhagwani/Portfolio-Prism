@@ -135,30 +135,7 @@ function render() {
   $("next-links").replaceChildren(
     el("a", { href: `/drawdowns/?${new URLSearchParams([["s", `fund:${state.code}`], ["s", "index:NIFTY 500"]])}`, text: "See every fall it took, against the Nifty 500" }),
     el("a", { href: `/handle-it/?${new URLSearchParams({ kind: "fund", key: state.code })}`, text: "Could you have held it through its worst crash?" }));
-  drawBand(); drawPulls(); drawTime();
-}
-
-/* ---------- the spectrum ---------- */
-function drawBand() {
-  const band = $("band"), d = data;
-  const lines = FACTORS.map((f, i) => {
-    const t = d.factors[f.k], m = Math.min(Math.abs(t.beta), 1.2), s = sig(t);
-    const ln = el("i", { class: "ln" + (t.beta < 0 ? " dark" : "") });
-    ln.style.left = `${(i + 0.5) / FACTORS.length * 100}%`;
-    ln.style.setProperty("--c", f.hue);
-    ln.style.setProperty("--w", `${(3 + m * 16).toFixed(1)}px`);
-    ln.style.setProperty("--o", t.beta < 0 ? (s ? .95 : .45) : (s ? (.4 + .6 * Math.min(m, 1)).toFixed(2) : .2));
-    return ln;
-  });
-  band.replaceChildren(...lines);
-  band.setAttribute("aria-label", "Factor spectrum: " + FACTORS.map(f => `${f.name} ${num(d.factors[f.k].beta)}`).join(", "));
-  let names = band.nextElementSibling;
-  if (!names?.classList.contains("band-names")) { names = el("div", { class: "band-names", "aria-hidden": "true" }); band.after(names); }
-  names.replaceChildren(...FACTORS.map((f, i) => {
-    const s = el("span", {}, f.name, el("small", { text: num(d.factors[f.k].beta) }));
-    s.style.left = `${(i + 0.5) / FACTORS.length * 100}%`;
-    return s;
-  }));
+  drawPulls(); drawTime();
 }
 
 /* ---------- the pulls ---------- */
@@ -168,14 +145,18 @@ function niceTicks(lo, hi, px) {
   for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) out.push(+v.toFixed(4));
   return out;
 }
-function track(svg, lo, hi, t, color) {
-  const W = svg.clientWidth || svg.parentNode.clientWidth, x = v => (v - lo) / (hi - lo) * W;
+/* one bar from zero to the estimate; a faded bar could be noise.
+   The thin line with end caps is the 95% range. */
+function track(svg, lo, hi, t, color, ticks) {
+  const W = svg.clientWidth || svg.parentNode.clientWidth, H = 34, x = v => (v - lo) / (hi - lo) * W;
   const a = Math.max(lo, t.beta - 1.96 * t.se), b = Math.min(hi, t.beta + 1.96 * t.se), s = sig(t);
+  const v = Math.max(lo, Math.min(hi, t.beta)), x0 = x(0), x1 = x(v);
   svg.replaceChildren(
-    S("line", { class: "track", x1: 0, x2: W, y1: 13, y2: 13 }),
-    S("line", { class: "zero", x1: x(0), x2: x(0), y1: 3, y2: 23 }),
-    S("line", { class: "range", x1: x(a), x2: x(b), y1: 13, y2: 13, stroke: s ? color : "#5A63A8", "stroke-opacity": s ? .45 : .6 }),
-    S("circle", { cx: x(t.beta), cy: 13, r: 6, fill: s ? color : "#8890C8", stroke: "#0B1040", "stroke-width": 2 }));
+    ...ticks.map(tv => S("line", { class: "grid", x1: x(tv), x2: x(tv), y1: 0, y2: H })),
+    S("rect", { x: Math.min(x0, x1), y: 5, width: Math.max(1.5, Math.abs(x1 - x0)), height: H - 10, rx: 2,
+      fill: color, "fill-opacity": s ? 1 : .28, stroke: s ? "none" : color, "stroke-opacity": .7 }),
+    S("line", { class: "zero", x1: x0, x2: x0, y1: 0, y2: H }),
+    S("path", { class: "ci", d: `M${x(a)} ${H / 2}H${x(b)}M${x(a)} ${H / 2 - 5}v10M${x(b)} ${H / 2 - 5}v10` }));
 }
 function drawPulls() {
   const d = data, box = $("pulls");
@@ -204,10 +185,10 @@ function drawPulls() {
   const aScale = el("div", { class: "scale-row" }, el("span"), aScaleSvg, el("span"));
   box.replaceChildren(...rows.map(r => r.row), scale, aRow, aScale);
   const paint = () => {
-    rows.forEach(r => track(r.svg, lo, hi, r.t, r.color));
-    track(aSvg, -am, am, a, ALPHA_HUE);
+    const W = scaleSvg.clientWidth, ticks = niceTicks(lo, hi, W), aTicks = niceTicks(-am, am, W);
+    rows.forEach(r => track(r.svg, lo, hi, r.t, r.color, ticks));
+    track(aSvg, -am, am, a, ALPHA_HUE, aTicks);
     for (const [svg, l, h, unit] of [[scaleSvg, lo, hi, ""], [aScaleSvg, -am, am, "%"]]) {
-      const W = svg.clientWidth;
       svg.replaceChildren(...niceTicks(l, h, W).map(v =>
         T({ x: (v - l) / (h - l) * W, y: 15, "text-anchor": "middle" }, `${num(v, Number.isInteger(v) ? 0 : 1, false)}${unit}`)));
     }

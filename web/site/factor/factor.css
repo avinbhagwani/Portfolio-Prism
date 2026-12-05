@@ -29,31 +29,16 @@
 }
 .fig .hover-read { max-width: 52ch; }
 
-/* the spectrum: six fixed lines, one per factor, in its own colour */
-.band { position: relative; height: clamp(120px, 18vh, 170px); margin-top: 18px;
-  background: var(--night-deep); border-radius: 3px; overflow: hidden; }
-.band::before { content: ""; position: absolute; inset: 0; opacity: .16;
-  background: linear-gradient(90deg, hsl(272 90% 72%), hsl(222 92% 70%), hsl(165 75% 56%),
-    hsl(50 95% 68%), hsl(28 95% 64%), hsl(355 90% 67%)); }
-.band .ln { position: absolute; top: 0; bottom: 0; translate: -50% 0; width: var(--w);
-  background: var(--c); opacity: var(--o); box-shadow: 0 0 calc(var(--w) * 1.6) var(--c);
-  transition: width .5s ease, opacity .5s ease; }
-.band .ln.dark { background: #03051F; box-shadow: none; }
-.band-names { position: relative; height: 3.2em; margin-top: 8px; }
-.band-names span { position: absolute; translate: -50% 0; text-align: center; white-space: nowrap;
-  font-size: 0.98rem; font-weight: 500; }
-.band-names small { display: block; color: var(--dim); font-size: 0.9rem; font-weight: 400; }
-
-/* the pulls: one row per factor, dot and 95% range on a shared scale */
+/* the pulls: one bar per factor from zero, with its 95% range, on a shared scale */
 .pulls { margin-top: 6px; }
 .pull { display: grid; grid-template-columns: minmax(9rem, 15rem) minmax(0, 1fr) 7.5rem; gap: 0 1.6rem;
   align-items: center; padding: 14px 0 13px; border-bottom: 1px solid var(--rule); }
 .pull-name { font-weight: 600; }
 .pull-name small { display: block; color: var(--dim); font-weight: 400; font-size: 0.93rem; line-height: 1.35; }
-.pull svg { display: block; width: 100%; height: 26px; overflow: visible; }
+.pull svg { display: block; width: 100%; height: 34px; overflow: visible; }
 .pull .zero { stroke: var(--dim); stroke-width: 1; }
-.pull .track { stroke: var(--rule); stroke-width: 1; }
-.pull .range { stroke-width: 6; stroke-linecap: round; }
+.pull .grid { stroke: var(--rule); stroke-width: 1; }
+.pull .ci { stroke: var(--star); stroke-width: 1.3; fill: none; stroke-opacity: .75; }
 .pull-val { text-align: right; font-size: 1.2rem; font-weight: 500; }
 .pull-val small { display: block; color: var(--dim); font-size: 0.85rem; font-weight: 400; }
 .pull.weak .pull-val { color: var(--dim); }
@@ -79,9 +64,4 @@
   .pull, .scale-row { grid-template-columns: minmax(0, 1fr) 6.5rem; }
   .pull-name { grid-column: 1 / -1; margin-bottom: 6px; }
   .scale-row > :first-child { display: none; }
-  /* six names don't fit in one row on a phone: stagger them */
-  .band-names { height: 5.8em; }
-  .band-names span { font-size: 0.88rem; }
-  .band-names span:nth-child(even) { top: 2.9em; }
-  .band-names small { font-size: 0.82rem; }
 }

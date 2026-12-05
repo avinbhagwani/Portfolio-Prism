@@ -22,7 +22,7 @@
   <nav aria-label="Main">
     <a href="/#tools">Tools</a>
     <a class="wide" href="/factor/" aria-current="page">Factor analysis</a>
-    <a href="https://avinb.substack.com" rel="noopener">Writing</a>
+    <a href="/writing/">Writing</a>
   </nav>
 </header>
 
@@ -53,15 +53,9 @@
     <p class="next-links" id="next-links"></p>
 
     <figure class="fig">
-      <figcaption><span class="cap">Its spectrum</span>
-        <span class="hover-read">Bright lines are factors the fund carries, dark lines are ones it leans
-          against, faint lines could be noise.</span></figcaption>
-      <div class="band" id="band" role="img"></div>
-    </figure>
-
-    <figure class="fig">
-      <figcaption><span class="cap">How strong each pull is</span>
-        <span class="hover-read">The dot is the best estimate; the bar is the range it's 95% likely to sit in.</span></figcaption>
+      <figcaption><span class="cap">How strongly each factor pulls</span>
+        <span class="hover-read">Bars to the right: the fund carries that factor. To the left: it leans against it.
+          Faded bars could be noise. The thin line is the range the true value is 95% likely to sit in.</span></figcaption>
       <div class="pulls" id="pulls"></div>
     </figure>
 
