@@ -45,6 +45,6 @@ the server re-dresses them in the night palette when it serves them
 uvicorn web.server:app --port 8600
 ```
 
-The Dockerfile still runs the Streamlit app. To deploy the new site
-instead, change its `CMD` to
-`uvicorn web.server:app --host 0.0.0.0 --port $PORT`.
+The Dockerfile runs this site. During the image build,
+`python -m web.smoke_test` starts it and requests a few pages; if any
+of them errors, the build fails and the live revision is left as it is.
